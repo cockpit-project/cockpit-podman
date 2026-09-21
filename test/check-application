@@ -325,22 +325,38 @@ class TestApplication(testlib.MachineCase):
         m.write("/etc/containers/registries.conf.d/99-cockpit-podman-test.conf", REGISTRIES_CONF)
         m.execute("systemctl stop podman.service")
 
-    def createQuadlet(self, name: str, podName: str | None = None, containerName: str | None = None,
-                      *, auth: bool = False, autostart: bool = True) -> None:
+    def buildImage(self, image_name: str, size: int, *, auth: bool, from_name: str = 'scratch') -> None:
+        temp_dir = self.machine.execute(f"""
+            set -eu
+            D=$(mktemp -d -p {self.vm_tmpdir})
+            # Allow admin to read the created directory, mktemp by default creates it unreadable for other users
+            chmod 755 $D
+            truncate -s {size}M $D/test.img
+            printf 'FROM {from_name}\\nCOPY test.img /\\n' > $D/Containerfile
+            echo $D
+        """).strip()
+        self.execute(f"podman build -t {image_name} {temp_dir}", system=auth)
+
+    def createQuadlet(self, name: str, podName: str | None = None,
+                      containerName: str | None = None, image: str =
+                      IMG_BUSYBOX, *, auth: bool = False, autostart: bool =
+                      True, autoupdate: str | None = None) -> None:
         pod_option = f'Pod={podName}.pod' if podName else ''
         containername_option = f'ContainerName={containerName}' if containerName else ''
         stop_timeout = 'StopTimeout=0' if self.machine.image not in ['rhel-8-10'] else ''
+        autoupdate_option = f'AutoUpdate={autoupdate}' if autoupdate else ''
         quadlet = f"""
 [Unit]
 Description=Podman - {name}
 After=local-fs.target
 
 [Container]
-Image={IMG_BUSYBOX}
+Image={image}
 Exec=sleep infinity
 {containername_option}
 {pod_option}
 {stop_timeout}
+{autoupdate_option}
 
 [Install]
 WantedBy=multi-user.target default.target
@@ -1386,18 +1402,6 @@ Yaml={name}.yaml
 
         self.setupRegistry()
 
-        def buildImage(image_name: str, size: int, *, auth: bool) -> None:
-            temp_dir = self.machine.execute(f"""
-                set -eu
-                D=$(mktemp -d -p {self.vm_tmpdir})
-                # Allow admin to read the created directory, mktemp by default creates it unreadable for other users
-                chmod 755 $D
-                truncate -s {size}M $D/test.img
-                printf 'FROM scratch\\nCOPY test.img /\\n' > $D/Containerfile
-                echo $D
-            """).strip()
-            self.execute(f"podman build -t {image_name} {temp_dir}", system=auth)
-
         def getImageSize(image_name: str, *, system: bool = True) -> float:
             image_sel = self.getImageSelector(image_name, system=system)
             return float(b.text(f"{image_sel} td[data-label='Disk space']").replace(' MB', ''))
@@ -1405,11 +1409,11 @@ Yaml={name}.yaml
         image1 = "localhost:5000/test-image:1"
 
         # build update and push it
-        buildImage(image1, 50, auth=True)
+        self.buildImage(image1, 50, auth=True)
         self.execute(f"podman push {image1}; podman rmi {image1}", system=True)
 
         # build image which we try to pull
-        buildImage(image1, 1, auth=True)
+        self.buildImage(image1, 1, auth=True)
         image1_sha = self.execute(f"podman inspect --format '{{{{.Id}}}}' {image1}", system=True).strip()
 
         self.login()
@@ -1438,21 +1442,21 @@ Yaml={name}.yaml
         image1 = "localhost:5000/test-image:1"
 
         # build update and push it
-        buildImage(image1, 25, auth=False)
+        self.buildImage(image1, 25, auth=False)
         self.execute(f"podman push {image1}; podman rmi {image1}", system=False)
 
         # build image which we try to pull
-        buildImage(image1, 1, auth=False)
+        self.buildImage(image1, 1, auth=False)
         image1_sha = self.execute(f"podman inspect --format '{{{{.Id}}}}' {image1}", system=False).strip()
 
         image2 = "localhost:5000/test-image:2"
 
         # build update and push it
-        buildImage(image2, 50, auth=False)
+        self.buildImage(image2, 50, auth=False)
         self.execute(f"podman push {image2}; podman rmi {image2}", system=False)
 
         # build image which we try to pull
-        buildImage(image2, 10, auth=False)
+        self.buildImage(image2, 10, auth=False)
         image2_sha = self.execute(f"podman inspect --format '{{{{.Id}}}}' {image2}", system=False).strip()
 
         b.wait_in_text("#containers-images", f"{self.user_images_count + 2} images")
@@ -3707,6 +3711,92 @@ ContainerName=guitarq1
 
             b.wait_in_text(f"{sel} + tr", "sleep infinity")
             b.wait_not_in_text(f"{sel} + tr", "systemd service")
+
+            # Podman auto update support through REST API was introduced in v6.2.0
+            # other users have no connection, so they cannot be auto updated
+            if self.podman_version() >= (6, 2, 0):
+                self.createQuadlet("test-auto-update", containerName="test-auto-update",
+                                   auth=True, autoupdate="local")
+
+                b.logout()
+                self.login_and_go("/podman")
+                b.wait_text("#containers-containers-owner", "systemadminguitarpianoAll")
+                self.waitContainerRow("test-auto-update")
+
+                b.click("#containers-actions-dropdown")
+                b.click("#auto-update-button")
+                b.wait_in_text(".pf-v6-c-modal-box__body tbody td[data-label=Status]", "Up to date")
+
+                # only the system user has auto update containers, so no owner selection
+                b.wait_not_present("#auto-update-dialog-owner-guitar")
+                b.wait_not_present("#auto-update-dialog-owner-piano")
+
+    @testlib.skipImage("no quadlet support", "rhel-8-10")
+    def testAutoUpdateSystem(self) -> None:
+        self._autoUpdate(auth=True)
+
+    @testlib.skipImage("no quadlet support", "rhel-8-10")
+    def testAutoUpdateUser(self) -> None:
+        self._autoUpdate(auth=False)
+
+    def _autoUpdate(self, *, auth: bool) -> None:
+        b = self.browser
+
+        # setup for image building
+        self.setupRegistry()
+
+        self.login(system=auth)
+
+        # No auto update containers, menu item hidden
+        b.click("#containers-actions-dropdown")
+        b.wait_visible("#prune-unused-containers-button")
+        b.wait_not_present("#auto-update-button")
+
+        b.click("#containers-actions-dropdown")
+        b.wait_not_present(".pf-v6-c-menu")
+
+        # build & push initial image
+        image1 = "localhost:5000/test-auto-update:1"
+        self.buildImage(image1, 1, auth=auth, from_name=IMG_BUSYBOX)
+        self.execute(f"podman push {image1}; podman rmi {image1}", system=auth)
+
+        # start a quadlet with auto-update configuration
+        service_name = "test-auto-update"
+        self.createQuadlet(service_name, containerName=service_name, image=image1,
+                           auth=auth, autoupdate='registry')
+
+        self.waitContainerRow(service_name)
+        b.click("#containers-actions-dropdown")
+
+        # Podman auto update support through REST API was introduced in v6.2.0
+        if self.podman_version() < (6, 2, 0):
+            b.wait_visible("#prune-unused-containers-button")
+            b.wait_not_present("#auto-update-button")
+            return
+
+        # check that there is an auto-update container, but status up to date
+        b.click("button:contains('Auto update')")
+        b.wait_in_text(".pf-v6-c-modal-box__body tbody td[data-label=Status]", "Up to date")
+
+        b.click(".pf-v6-c-modal-box button:contains('Close')")
+        b.wait_not_present(".pf-v6-c-modal-box__body")
+
+        # build and push an updated image
+        self.buildImage(image1, 50, auth=auth, from_name=IMG_BUSYBOX)
+        self.execute(f"podman push {image1}; podman rmi {image1}", system=auth)
+
+        # check that an update is available
+        b.click("#containers-actions-dropdown")
+        b.click("button:contains('Auto update')")
+
+        b.wait_in_text(".pf-v6-c-modal-box__body tbody td[data-label=Status]", "Update available")
+
+        # run the update and check completion
+        b.click(".pf-v6-c-modal-box button:contains('Update')")
+        b.wait_in_text(".pf-v6-c-modal-box__body tbody td[data-label=Status]", "Updated")
+
+        b.click(".pf-v6-c-modal-box button:contains('Close')")
+        b.wait_not_present(".pf-v6-c-modal-box__body")
 
 
 if __name__ == '__main__':
