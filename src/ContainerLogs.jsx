@@ -79,7 +79,7 @@ class ContainerLogs extends React.Component {
         const padding = 24 * 4 + 3 + 21 + 20;
         // missing API: https://github.com/xtermjs/xterm.js/issues/702
         const realWidth = this.view._core._renderService.dimensions.css.cell.width;
-        const cols = Math.floor((width - padding) / realWidth);
+        const cols = Math.max(Math.floor((width - padding) / realWidth), 1);
         this.view.resize(cols, 24);
     }
 
