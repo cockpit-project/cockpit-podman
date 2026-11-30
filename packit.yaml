@@ -26,7 +26,6 @@ jobs:
   - job: tests
     trigger: pull_request
     targets: &test_targets
-      fedora-43: {}
       fedora-44: {}
       fedora-45: {}
       fedora-latest-stable-aarch64: {}
@@ -65,7 +64,6 @@ jobs:
     trigger: release
     dist_git_branches:
       - fedora-development
-      - fedora-43
       - fedora-44
       - fedora-45
 
@@ -73,7 +71,6 @@ jobs:
     trigger: commit
     dist_git_branches:
       - fedora-development
-      - fedora-43
       - fedora-44
       - fedora-45
 
