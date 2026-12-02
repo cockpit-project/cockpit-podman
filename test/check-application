@@ -1480,6 +1480,17 @@ Yaml={name}.yaml
         self.assertEqual(image1_size, image1_size)
         self.assertEqual(image2_size, image2_size)
 
+    def clearTerminal(self) -> None:
+        b = self.browser
+        b.wait_in_text(".pf-m-expanded .xterm-accessibility-tree", "/ # ")
+        b.focus(".pf-m-expanded .xterm-helper-textarea")
+        b.key("Enter")
+        b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "/ # ")
+        b.input_text("clear")
+        b.key("Enter")
+        b.wait_not_in_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "/ #")
+        b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(1)", "/ # ")
+
     def testLifecycleOperationsUser(self) -> None:
         self._testLifecycleOperations(auth=False)
 
@@ -1619,12 +1630,7 @@ Yaml={name}.yaml
         # WebGL2 is not supported in firefox headless mode
         if b.browser != "firefox":
             b.wait_text(".pf-m-expanded .pf-v6-c-empty-state", "Container is not running")
-            b.wait_in_text(".pf-m-expanded .xterm-accessibility-tree", "/ # ")
-            b.focus(".pf-m-expanded .xterm-helper-textarea")
-            b.input_text("clear")
-            b.key("Enter")
-            b.wait_not_in_text(".pf-m-expanded .xterm-accessibility-tree", "clear")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(1)", "/ # ")
+            self.clearTerminal()
             b.input_text('echo hello')
             b.key("Enter")
             b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "hello")
@@ -2305,12 +2311,7 @@ Yaml={name}.yaml
         b.click(".pf-m-expanded button:contains('Console')")
         # WebGL2 is not supported in firefox headless mode
         if b.browser != "firefox":
-            b.wait_in_text(".pf-m-expanded .xterm-accessibility-tree", "/ # ")
-            b.focus(".pf-m-expanded .xterm-helper-textarea")
-            b.input_text("clear")
-            b.key("Enter")
-            b.wait_not_in_text(".pf-m-expanded .xterm-accessibility-tree", "clear")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(1)", "/ # ")
+            self.clearTerminal()
             b.input_text("echo hello")
             b.key("Enter")
             b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "hello")
