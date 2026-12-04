@@ -57,7 +57,6 @@ class ContainerTerminal extends React.Component {
         this.term = new Terminal({
             cols: 80,
             rows: 24,
-            screenKeys: true,
             cursorBlink: true,
             fontSize: 12,
             fontFamily: 'Menlo, Monaco, Consolas, monospace',
