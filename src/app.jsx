@@ -704,7 +704,7 @@ class Application extends React.Component {
                 '-exec', 'stat', '--format=%u %U', '{}', ';'],
                           // this find command doesn't need root, but user switching does;
                           // hence skip the whole detection for unpriv sessions
-                          { superuser: "require", error: "message" })
+                          { superuser: "require", err: "message" })
                     .then(output => {
                         const other_users = [];
                         const trimmed = output.trim();
@@ -735,7 +735,7 @@ class Application extends React.Component {
                     });
         });
 
-        cockpit.spawn("selinuxenabled", { error: "ignore" })
+        cockpit.spawn("selinuxenabled", { err: "ignore" })
                 .then(() => this.setState({ selinuxAvailable: true }))
                 .catch(() => this.setState({ selinuxAvailable: false }));
 
