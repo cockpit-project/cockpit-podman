@@ -31,7 +31,7 @@ const ImageDetails = ({ con, image }) => {
                 });
     }, [con, id]);
 
-    const columns = ["ID", _("Created"), _("Created by"), _("Size"), _("Comments")];
+    const columns = [_("ID"), _("Created"), _("Created by"), _("Size"), _("Comments")];
     let showComments = false;
     const rows = history.map(layer => {
         const row = {

@@ -1011,7 +1011,7 @@ class Containers extends React.Component {
                                         if (section !== 'no-pod') {
                                             pod = pods[section];
                                             con = this.props.users.find(u => u.uid === pod.uid).con;
-                                            tableProps['aria-label'] = cockpit.format("Containers of pod $0", pod.Name);
+                                            tableProps['aria-label'] = cockpit.format(_("Containers of pod $0"), pod.Name);
                                             podStatus = pod.Status;
                                             isPodService = Boolean(pod.Labels?.PODMAN_SYSTEMD_UNIT);
                                             caption = pod.Name;

@@ -148,7 +148,7 @@ class ContainerLogs extends React.Component {
             this.setState({
                 streamer: null,
             });
-            this.view.write("Streaming disconnected");
+            this.view.write(_("Streaming disconnected"));
         }
     }
 
