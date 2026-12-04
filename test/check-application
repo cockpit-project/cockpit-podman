@@ -3419,27 +3419,25 @@ Yaml={name}.yaml
         b.wait_not_present(f'#table-no-pod tr[data-row-id="{data_row_id}"]')
         self.waitRestart("quak", old_start, auth=system, check=False)
 
-        # Quadlet pod support was introduced in podman 5.0.0
-        if self.podman_version() >= (5, 0, 0):
-            podName = "homeassistant"
-            self.createQuadletPod(podName, auth=system)
-            self.createQuadlet("zigbee", containerName="zigbee", podName=podName, auth=system)
-            self.waitPodRow(podName, present=True)
-            containerId = self.execute("podman inspect --format '{{.Id}}' zigbee", system=system).strip()
-            self.waitPodContainer("homeassistant", [{"name": "zigbee", "image": IMG_BUSYBOX,
-                                  "command": "sleep infinity", "state": "Running", "id": containerId}],
-                                  system=system)
+        podName = "homeassistant"
+        self.createQuadletPod(podName, auth=system)
+        self.createQuadlet("zigbee", containerName="zigbee", podName=podName, auth=system)
+        self.waitPodRow(podName, present=True)
+        containerId = self.execute("podman inspect --format '{{.Id}}' zigbee", system=system).strip()
+        self.waitPodContainer("homeassistant", [{"name": "zigbee", "image": IMG_BUSYBOX,
+                              "command": "sleep infinity", "state": "Running", "id": containerId}],
+                              system=system)
 
-            # Cannot create a container in a pod
-            b.wait_not_present(".create-container-in-pod")
+        # Cannot create a container in a pod
+        b.wait_not_present(".create-container-in-pod")
 
-            # Quadlet pods are shown as a service group
-            b.wait_text("#table-homeassistant .pf-v6-c-card__header .ct-badge-service", "service")
+        # Quadlet pods are shown as a service group
+        b.wait_text("#table-homeassistant .pf-v6-c-card__header .ct-badge-service", "service")
 
-            self.performPodAction("homeassistant", "system" if system else "user", "Stop")
-            self.waitPodContainer("homeassistant", [{"name": "zigbee", "image": IMG_BUSYBOX,
-                                  "command": "", "state": "Exited", "id": "zigbee.service"}],
-                                  system=system)
+        self.performPodAction("homeassistant", "system" if system else "user", "Stop")
+        self.waitPodContainer("homeassistant", [{"name": "zigbee", "image": IMG_BUSYBOX,
+                              "command": "", "state": "Exited", "id": "zigbee.service"}],
+                              system=system)
 
         self.toggleExpandedContainer(service_name, system=system)
 
@@ -3454,12 +3452,27 @@ Yaml={name}.yaml
             b.wait_js_cond(f'window.location.hash === "#/{service_name}.service?owner=user"')
         b.wait_js_cond('window.location.pathname === "/system/services"')
 
-        # Logs page link integration
         if system:
             b.go("/podman")
             b.enter_page("/podman")
             b.wait_visible("#app")
 
+            self.waitPodContainer("homeassistant", [{"name": "zigbee", "image": IMG_BUSYBOX,
+                                  "command": "", "state": "Exited", "id": "zigbee.service"}],
+                                  system=system)
+
+            # Dropping privileges does not raise an assertion failure and cleans up superuser containers
+            # Before cockpit 340 the services page (still loaded) crashes on the superuser change, see
+            # https://github.com/cockpit-project/cockpit/commit/ac0558c7d
+            if not self.system_before(340):
+                b.drop_superuser()
+                b.wait_text('#containers-containers .pf-v6-c-empty-state', 'No containers')
+
+                b.become_superuser()
+                self.waitContainerRow(service_name)
+                self.toggleExpandedContainer(service_name, system=system)
+
+            # Logs page link integration
             b.click(".pf-m-expanded button:contains('Logs')")
             b.click(f"#containers-containers tbody button:contains('View {service_name}.service logs')")
             b.switch_to_top()
@@ -3473,75 +3486,73 @@ Yaml={name}.yaml
         self.execute(f"{systemctl_cmd} stop quak.service", system=system)
         b.wait(lambda: self.getContainerAttr("quak", "State", "", system=system) in NOT_RUNNING)
 
-        # Quadlet pod support was introduced in podman 5.0.0
-        if self.podman_version() >= (5, 0, 0):
-            # Filtering supports services
-            self.createQuadletPod("immich", podName="media", auth=system)
-            self.createQuadlet("fancydb", containerName="database", podName="immich", auth=system)
-            self.waitPodRow("media", present=True)
-            containerId = self.execute("podman inspect --format '{{.Id}}' database", system=system).strip()
+        # Filtering supports services
+        self.createQuadletPod("immich", podName="media", auth=system)
+        self.createQuadlet("fancydb", containerName="database", podName="immich", auth=system)
+        self.waitPodRow("media", present=True)
+        containerId = self.execute("podman inspect --format '{{.Id}}' database", system=system).strip()
+        self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
+                              "command": "sleep infinity", "state": "Running", "id": containerId}],
+                              system=system)
+
+        # Can restart a pod, a pod has no StartedAt so we watch if the container inside it restarts
+        old_start = self.getStartTime("database", auth=system)
+        self.performPodAction("media", "system" if system else "user", "Restart")
+        self.waitRestart("database", old_start, auth=system, check=False)
+
+        # Shows filtering on systemd unit
+        b.set_input_text('#containers-filter input', 'nothing')
+        self.waitContainerRow("database", present=False)
+        b.set_input_text('#containers-filter input', 'fancydb.service')
+        self.waitContainerRow("database", present=True)
+
+        # Filter still recognises the container name
+        b.set_input_text('#containers-filter input', 'nothing')
+        self.waitContainerRow("database", present=False)
+        b.set_input_text('#containers-filter input', 'database')
+        self.waitContainerRow("database", present=True)
+
+        # Filtering also works for pods
+        b.set_input_text('#containers-filter input', 'nothing')
+        self.waitPodRow("media", present=False)
+        b.set_input_text('#containers-filter input', 'immich-pod.service')
+        self.waitPodRow("media", present=True)
+        # Reset filtering
+        b.set_input_text('#containers-filter input', '')
+
+        # Stopping a container in a pod still shows them in the same pod group
+        self.performContainerAction("database", "Stop", system=system)
+        self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
+                              "command": "", "state": "Exited", "id": "fancydb.service"}],
+                              system=system)
+
+        # An identical named pod should not cause confusion in the UI
+        if system:
+            self.createQuadletPod("immich", podName="media", auth=False)
+            self.createQuadlet("fancydb", containerName="database", podName="immich", auth=False)
+            b.wait_visible('#pod-media-user-action-toggle')
+            containerId = self.execute("podman inspect --format '{{.Id}}' database", system=False).strip()
             self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
                                   "command": "sleep infinity", "state": "Running", "id": containerId}],
-                                  system=system)
+                                  system=False)
 
-            # Can restart a pod, a pod has no StartedAt so we watch if the container inside it restarts
-            old_start = self.getStartTime("database", auth=system)
-            self.performPodAction("media", "system" if system else "user", "Restart")
-            self.waitRestart("database", old_start, auth=system, check=False)
-
-            # Shows filtering on systemd unit
-            b.set_input_text('#containers-filter input', 'nothing')
-            self.waitContainerRow("database", present=False)
-            b.set_input_text('#containers-filter input', 'fancydb.service')
-            self.waitContainerRow("database", present=True)
-
-            # Filter still recognises the container name
-            b.set_input_text('#containers-filter input', 'nothing')
-            self.waitContainerRow("database", present=False)
-            b.set_input_text('#containers-filter input', 'database')
-            self.waitContainerRow("database", present=True)
-
-            # Filtering also works for pods
-            b.set_input_text('#containers-filter input', 'nothing')
-            self.waitPodRow("media", present=False)
-            b.set_input_text('#containers-filter input', 'immich-pod.service')
-            self.waitPodRow("media", present=True)
-            # Reset filtering
-            b.set_input_text('#containers-filter input', '')
-
-            # Stopping a container in a pod still shows them in the same pod group
-            self.performContainerAction("database", "Stop", system=system)
+            self.performPodAction("media", "user", "Stop")
+            inactive_cmd = "systemctl --user is-active immich-pod.service"
+            self.execute(f'until [ $({inactive_cmd}) = inactive ]; do sleep 1; done',
+                         system=False)
+            # data-started-at="2025-10-13T14:21:51.387895622Z"
             self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
                                   "command": "", "state": "Exited", "id": "fancydb.service"}],
-                                  system=system)
+                                  system=False)
 
-            # An identical named pod should not cause confusion in the UI
-            if system:
-                self.createQuadletPod("immich", podName="media", auth=False)
-                self.createQuadlet("fancydb", containerName="database", podName="immich", auth=False)
-                b.wait_visible('#pod-media-user-action-toggle')
-                containerId = self.execute("podman inspect --format '{{.Id}}' database", system=False).strip()
-                self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
-                                      "command": "sleep infinity", "state": "Running", "id": containerId}],
-                                      system=False)
-
-                self.performPodAction("media", "user", "Stop")
-                inactive_cmd = "systemctl --user is-active immich-pod.service"
-                self.execute(f'until [ $({inactive_cmd}) = inactive ]; do sleep 1; done',
-                             system=False)
-                # data-started-at="2025-10-13T14:21:51.387895622Z"
-                self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
-                                      "command": "", "state": "Exited", "id": "fancydb.service"}],
-                                      system=False)
-
-                self.performPodAction("media", "user", "Start")
-                self.execute(f'until [ $({inactive_cmd}) = active ]; do sleep 1; done',
-                             system=False)
-                b.wait_visible('#pod-media-user-action-toggle')
-                containerId = self.execute("podman inspect --format '{{.Id}}' database", system=False).strip()
-                self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
-                                      "command": "", "state": "Running", "id": containerId}],
-                                      system=False)
+            self.performPodAction("media", "user", "Start")
+            self.execute(f'until [ $({inactive_cmd}) = active ]; do sleep 1; done',
+                         system=False)
+            b.wait_visible('#pod-media-user-action-toggle')
+            containerId = self.execute("podman inspect --format '{{.Id}}' database", system=False).strip()
+            self.waitPodContainer("media", [{"name": "database", "image": IMG_BUSYBOX,
+                                  "command": "", "state": "Running", "id": containerId}],
+                                  system=False)
 
         # Quadlet template does not show but an instance of it does.
         self.createQuadlet("hostapd@", containerName=None, auth=system, autostart=False)
