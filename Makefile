@@ -111,7 +111,7 @@ $(SPEC): packaging/$(SPEC).in $(DIST_TEST)
 	awk -v p="$$provides" '{gsub(/%{VERSION}/, "$(VERSION)"); gsub(/%{NPM_PROVIDES}/, p)}1' $< > $@
 
 packaging/arch/PKGBUILD: packaging/arch/PKGBUILD.in
-	sed 's/VERSION/$(VERSION)/; s/SOURCE/$(TARFILE)/' $< > $@
+	sed 's/VERSION/$(VERSION)/; s/SOURCE/$(TARFILE)/; s/NODE_CACHE/$(NODE_CACHE)/;' $< > $@
 
 packaging/debian/changelog: packaging/debian/changelog.in
 	sed 's/VERSION/$(VERSION)/' $< > $@
