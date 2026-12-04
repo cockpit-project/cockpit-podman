@@ -66,7 +66,6 @@ class Application extends React.Component {
             notifications: [],
             version: '1.3.0',
             selinuxAvailable: false,
-            userPodmanRestartAvailable: false,
             userLingeringEnabled: null,
             location: {},
         };
@@ -701,7 +700,6 @@ class Application extends React.Component {
                     .then(xrd => {
                         sessionStorage.setItem('XDG_RUNTIME_DIR', xrd.trim());
                         this.init(null, user.name || _("User"));
-                        this.checkUserRestartService();
                     })
                     .catch(e => console.log("Could not read $XDG_RUNTIME_DIR:", e.message));
 
@@ -833,13 +831,6 @@ class Application extends React.Component {
         });
     }
 
-    async checkUserRestartService() {
-        const out = await cockpit.spawn(
-            ["systemctl", "--user", "show", "--value", "-p", "LoadState", "podman-restart"],
-            { environ: ["LC_ALL=C"], error: "ignore" });
-        this.setState({ userPodmanRestartAvailable: out.trim() === "loaded" });
-    }
-
     goToServicePage(e) {
         if (!e || e.button !== 0)
             return;
@@ -940,7 +931,6 @@ class Application extends React.Component {
             cgroupVersion: this.state.cgroupVersion,
             registries: this.state.registries,
             selinuxAvailable: this.state.selinuxAvailable,
-            userPodmanRestartAvailable: this.state.userPodmanRestartAvailable,
             userLingeringEnabled: this.state.userLingeringEnabled,
             version: this.state.version,
         };
