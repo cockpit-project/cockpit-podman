@@ -60,7 +60,7 @@ export const PublishPort = ({ id, item, onChange, idx, removeitem, _itemCount, v
                     <Popover aria-label={_("IP address help")}
                         enableFlip
                         bodyContent={_("If host IP is set to 0.0.0.0 or not set at all, the port will be bound on all IPs on the host.")}>
-                        <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                        <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                     </Popover>
                 }>
                 <TextInput id={`${id}-ip-address`}
@@ -81,7 +81,7 @@ export const PublishPort = ({ id, item, onChange, idx, removeitem, _itemCount, v
                         <Popover aria-label={_("Host port help")}
                             enableFlip
                             bodyContent={_("If the host port is not set the container port will be randomly assigned a port on the host.")}>
-                            <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                            <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                         </Popover>
                     }>
                 <TextInput id={`${id}-host-port`}

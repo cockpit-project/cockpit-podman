@@ -750,7 +750,7 @@ export class ImageRunModal extends React.Component {
 
     render() {
         const Dialogs = this.props.dialogs;
-        const { registries, userLingeringEnabled, userPodmanRestartAvailable, selinuxAvailable } = this.props.podmanInfo;
+        const { registries, userLingeringEnabled, selinuxAvailable } = this.props.podmanInfo;
         const { image } = this.props;
         const dialogValues = this.state;
         const { activeTabKey, owner, selectedImage } = this.state;
@@ -864,7 +864,7 @@ export class ImageRunModal extends React.Component {
                                                     </Content>
                                                 </>
                                             }>
-                                            <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                            <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                         </Popover>
                                     }>
                                     {this.props.users.map(user => (
@@ -889,7 +889,7 @@ export class ImageRunModal extends React.Component {
                                                 <FlexItem>{cockpit.format(_("Searching: $0"), "quay.io/busybox")}</FlexItem>
                                             </Flex>
                                         }>
-                                        <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                        <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                     </Popover>
                                 }
                             >
@@ -931,7 +931,7 @@ export class ImageRunModal extends React.Component {
                                     onChange={(_, value) => this.onValueChanged('command', value)} />
                             </FormGroup>
 
-                            <FormGroup fieldId="run=image-dialog-tty">
+                            <FormGroup fieldId="run-image-dialog-tty">
                                 <Checkbox id="run-image-dialog-tty"
                                     isChecked={this.state.hasTTY}
                                     label={_("With terminal")}
@@ -975,7 +975,7 @@ export class ImageRunModal extends React.Component {
                                         <Popover aria-label={_("CPU Shares help")}
                                             enableFlip
                                             bodyContent={_("CPU shares determine the priority of running containers. Default priority is 1024. A higher number prioritizes this container. A lower number decreases priority.")}>
-                                            <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                            <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                         </Popover>
                                     }>
                                     <Flex alignItems={{ default: 'alignItemsCenter' }} className="ct-input-group-spacer-sm modal-run-limiter" id="run-image-dialog-cpu-priority">
@@ -997,7 +997,7 @@ export class ImageRunModal extends React.Component {
                                     </Flex>
                                 </FormGroup>
                             }
-                            {((userLingeringEnabled && userPodmanRestartAvailable) || (this.isSystem())) &&
+                            {(userLingeringEnabled || this.isSystem()) &&
                                 <Grid hasGutter md={6} sm={3}>
                                     <GridItem>
                                         <FormGroup fieldId='run-image-dialog-restart-policy' label={_("Restart policy")}
@@ -1005,7 +1005,7 @@ export class ImageRunModal extends React.Component {
                                                 <Popover aria-label={_("Restart policy help")}
                                                     enableFlip
                                                     bodyContent={userLingeringEnabled ? _("Restart policy to follow when containers exit. Using linger for auto-starting containers may not work in some circumstances, such as when ecryptfs, systemd-homed, NFS, or 2FA are used on a user account.") : _("Restart policy to follow when containers exit.")}>
-                                                    <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                                    <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                                 </Popover>
                                             }
                                         >
@@ -1094,7 +1094,7 @@ export class ImageRunModal extends React.Component {
                                   <Popover aria-label={_("Health check interval help")}
                                       enableFlip
                                       bodyContent={_("Interval how often health check is run.")}>
-                                      <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                      <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                   </Popover>
                               }>
                                 <InputGroup>
@@ -1117,7 +1117,7 @@ export class ImageRunModal extends React.Component {
                                   <Popover aria-label={_("Health check timeout help")}
                                       enableFlip
                                       bodyContent={_("The maximum time allowed to complete the health check before an interval is considered failed.")}>
-                                      <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                      <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                   </Popover>
                               }>
                                 <InputGroup>
@@ -1140,7 +1140,7 @@ export class ImageRunModal extends React.Component {
                                   <Popover aria-label={_("Health check start period help")}
                                       enableFlip
                                       bodyContent={_("The initialization time needed for a container to bootstrap.")}>
-                                      <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                      <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                   </Popover>
                               }>
                                 <InputGroup>
@@ -1163,7 +1163,7 @@ export class ImageRunModal extends React.Component {
                                   <Popover aria-label={_("Health check retries help")}
                                       enableFlip
                                       bodyContent={_("The number of retries allowed before a healthcheck is considered to be unhealthy.")}>
-                                      <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                      <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                   </Popover>
                               }>
                                 <NumberInput
@@ -1183,7 +1183,7 @@ export class ImageRunModal extends React.Component {
                                   <Popover aria-label={_("Health failure check action help")}
                                       enableFlip
                                       bodyContent={_("Action to take once the container transitions to an unhealthy state.")}>
-                                      <Button variant="plain" hasNoPadding aria-label="More info" icon={<OutlinedQuestionCircleIcon />} />
+                                      <Button variant="plain" hasNoPadding aria-label={_("More info")} icon={<OutlinedQuestionCircleIcon />} />
                                   </Popover>
                               }>
                                 {HealthCheckOnFailureActionOrder.map(item =>

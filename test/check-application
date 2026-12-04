@@ -3014,6 +3014,10 @@ Yaml={name}.yaml
         b.wait_in_text("#commit-dialog-image-name-helper", "Container name is required")
         b.set_input_text("#rename-dialog-container-name", "banana???")
         b.wait_in_text("#commit-dialog-image-name-helper", "Name can only contain letters, numbers")
+        b.set_input_text("#rename-dialog-container-name", "")
+        b.wait_in_text("#commit-dialog-image-name-helper", "Container name is required")
+        b.set_input_text("#rename-dialog-container-name", r"foo\bar")
+        b.wait_in_text("#commit-dialog-image-name-helper", "Name can only contain letters, numbers")
 
         b.set_input_text("#rename-dialog-container-name", container_name_new)
         b.assert_pixels(".pf-v6-c-modal-box", "rename-dialog", skip_layouts=["rtl"])

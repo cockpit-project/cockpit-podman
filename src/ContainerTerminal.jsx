@@ -57,7 +57,6 @@ class ContainerTerminal extends React.Component {
         this.term = new Terminal({
             cols: 80,
             rows: 24,
-            screenKeys: true,
             cursorBlink: true,
             fontSize: 12,
             fontFamily: 'Menlo, Monaco, Consolas, monospace',
@@ -232,7 +231,6 @@ class ContainerTerminal extends React.Component {
         this.term.write('\x1b[31m disconnected \x1b[m\r\n');
         this.disconnectChannel();
         this.setState({ channel: null });
-        this.term.cursorHidden = true;
     }
 
     disconnectChannel() {

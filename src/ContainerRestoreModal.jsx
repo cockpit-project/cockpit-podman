@@ -44,6 +44,7 @@ const ContainerRestoreModal = ({ con, containerWillRestore, onAddNotification })
 
     return (
         <Modal isOpen
+               onClose={inProgress ? undefined : Dialogs.close}
                position="top" variant="medium"
         >
             <ModalHeader title={cockpit.format(_("Restore container $0"), containerWillRestore.Name)} />

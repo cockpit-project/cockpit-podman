@@ -66,7 +66,6 @@ class Application extends React.Component {
             notifications: [],
             version: '1.3.0',
             selinuxAvailable: false,
-            userPodmanRestartAvailable: false,
             userLingeringEnabled: null,
             location: {},
         };
@@ -366,21 +365,15 @@ class Application extends React.Component {
             this.setState(prevState => {
                 const containers = { ...prevState.containers };
                 delete containers[makeKey(con.uid, id)];
-                let pods;
 
-                if (event.Actor.Attributes.podId) {
-                    const podKey = makeKey(con.uid, event.Actor.Attributes.podId);
-                    const newPod = { ...prevState.pods[podKey] };
-                    newPod.Containers = newPod.Containers.filter(container => container.Id !== id);
-                    pods = { ...prevState.pods, [podKey]: newPod };
-                } else {
-                    // HACK: with podman < 4.3.0 we don't get a pod event when a container in a pod is removed
-                    // https://github.com/containers/podman/issues/15408
-                    pods = prevState.pods;
-                    this.updatePods(con);
-                }
+                const podId = event.Actor.Attributes.podId;
+                const pod = podId && prevState.pods[makeKey(con.uid, podId)];
+                // not in a pod or the pod is already gone
+                if (!pod)
+                    return { containers };
 
-                return { containers, pods };
+                const newPod = { ...pod, Containers: pod.Containers.filter(container => container.Id !== id) };
+                return { containers, pods: { ...prevState.pods, [makeKey(con.uid, podId)]: newPod } };
             });
             break;
 
@@ -688,7 +681,6 @@ class Application extends React.Component {
                     .then(xrd => {
                         sessionStorage.setItem('XDG_RUNTIME_DIR', xrd.trim());
                         this.init(null, user.name || _("User"));
-                        this.checkUserRestartService();
                     })
                     .catch(e => console.log("Could not read $XDG_RUNTIME_DIR:", e.message));
 
@@ -710,7 +702,7 @@ class Application extends React.Component {
                 '-exec', 'stat', '--format=%u %U', '{}', ';'],
                           // this find command doesn't need root, but user switching does;
                           // hence skip the whole detection for unpriv sessions
-                          { superuser: "require", error: "message" })
+                          { superuser: "require", err: "message" })
                     .then(output => {
                         const other_users = [];
                         const trimmed = output.trim();
@@ -741,7 +733,7 @@ class Application extends React.Component {
                     });
         });
 
-        cockpit.spawn("selinuxenabled", { error: "ignore" })
+        cockpit.spawn("selinuxenabled", { err: "ignore" })
                 .then(() => this.setState({ selinuxAvailable: true }))
                 .catch(() => this.setState({ selinuxAvailable: false }));
 
@@ -818,13 +810,6 @@ class Application extends React.Component {
                 }
             }
         });
-    }
-
-    async checkUserRestartService() {
-        const out = await cockpit.spawn(
-            ["systemctl", "--user", "show", "--value", "-p", "LoadState", "podman-restart"],
-            { environ: ["LC_ALL=C"], error: "ignore" });
-        this.setState({ userPodmanRestartAvailable: out.trim() === "loaded" });
     }
 
     goToServicePage(e) {
@@ -927,7 +912,6 @@ class Application extends React.Component {
             cgroupVersion: this.state.cgroupVersion,
             registries: this.state.registries,
             selinuxAvailable: this.state.selinuxAvailable,
-            userPodmanRestartAvailable: this.state.userPodmanRestartAvailable,
             userLingeringEnabled: this.state.userLingeringEnabled,
             version: this.state.version,
         };
