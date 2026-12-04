@@ -366,21 +366,15 @@ class Application extends React.Component {
             this.setState(prevState => {
                 const containers = { ...prevState.containers };
                 delete containers[makeKey(con.uid, id)];
-                let pods;
 
-                if (event.Actor.Attributes.podId) {
-                    const podKey = makeKey(con.uid, event.Actor.Attributes.podId);
-                    const newPod = { ...prevState.pods[podKey] };
-                    newPod.Containers = newPod.Containers.filter(container => container.Id !== id);
-                    pods = { ...prevState.pods, [podKey]: newPod };
-                } else {
-                    // HACK: with podman < 4.3.0 we don't get a pod event when a container in a pod is removed
-                    // https://github.com/containers/podman/issues/15408
-                    pods = prevState.pods;
-                    this.updatePods(con);
-                }
+                const podId = event.Actor.Attributes.podId;
+                const pod = podId && prevState.pods[makeKey(con.uid, podId)];
+                // not in a pod or the pod is already gone
+                if (!pod)
+                    return { containers };
 
-                return { containers, pods };
+                const newPod = { ...pod, Containers: pod.Containers.filter(container => container.Id !== id) };
+                return { containers, pods: { ...prevState.pods, [makeKey(con.uid, podId)]: newPod } };
             });
             break;
 
