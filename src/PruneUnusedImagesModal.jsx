@@ -106,7 +106,7 @@ const PruneUnusedImagesModal = ({ close, unusedImages, onAddNotification, users 
                 <Button id="btn-img-delete" variant="danger"
                         spinnerAriaValueText={isPruning ? _("Pruning images") : undefined}
                         isLoading={isPruning}
-                        isDisabled={deleteOwners.length === 0}
+                        isDisabled={deleteOwners.length === 0 || isPruning}
                         onClick={handlePruneUnusedImages}>
                     {isPruning ? _("Pruning images") : _("Prune")}
                 </Button>
