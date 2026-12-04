@@ -931,7 +931,7 @@ export class ImageRunModal extends React.Component {
                                     onChange={(_, value) => this.onValueChanged('command', value)} />
                             </FormGroup>
 
-                            <FormGroup fieldId="run=image-dialog-tty">
+                            <FormGroup fieldId="run-image-dialog-tty">
                                 <Checkbox id="run-image-dialog-tty"
                                     isChecked={this.state.hasTTY}
                                     label={_("With terminal")}
