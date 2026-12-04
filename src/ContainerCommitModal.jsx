@@ -136,6 +136,7 @@ const ContainerCommitModal = ({ con, container, localImages }) => {
 
     return (
         <Modal isOpen
+            onClose={commitInProgress ? undefined : Dialogs.close}
             position="top"
             variant="medium"
         >

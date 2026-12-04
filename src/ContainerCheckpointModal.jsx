@@ -41,6 +41,7 @@ const ContainerCheckpointModal = ({ con, containerWillCheckpoint, onAddNotificat
 
     return (
         <Modal isOpen
+               onClose={inProgress ? undefined : Dialogs.close}
                position="top" variant="medium"
         >
             <ModalHeader title={cockpit.format(_("Checkpoint container $0"), containerWillCheckpoint.Name)} />
