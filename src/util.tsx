@@ -19,7 +19,6 @@ type PodmanInfoContextType = {
     cgroupVersion: string,
     registries: Registries,
     selinuxAvailable: boolean,
-    userPodmanRestartAvailable: boolean,
     userLingeringEnabled: boolean,
     version: string,
 }
