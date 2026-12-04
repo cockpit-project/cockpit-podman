@@ -55,6 +55,7 @@ all: $(DIST_TEST)
 COCKPIT_REPO_FILES = \
 	pkg/lib \
 	test/common \
+	tools/node-archive \
 	tools/node-modules \
 	tools/build-debian-copyright \
 	$(NULL)
@@ -167,7 +168,7 @@ $(TARFILE): $(DIST_TEST) $(SPEC) packaging/arch/PKGBUILD packaging/debian/change
 		packaging/arch/PKGBUILD packaging/debian/changelog packaging/debian/copyright dist/
 
 $(NODE_CACHE): $(NODE_MODULES_TEST)
-	tools/node-modules runtime-tar $(NODE_CACHE)
+	XZ_OPT=$${XZ_OPT--e} tools/node-archive --check-arch-independent --xz -o '$@'
 
 node-cache: $(NODE_CACHE)
 
