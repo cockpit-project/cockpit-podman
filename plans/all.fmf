@@ -12,6 +12,15 @@ prepare:
     script: |
       rm --force --verbose /etc/yum.repos.d/fedora.repo
     when: distro == centos-10
+
+  # TODO: It's questionable if this upgrade is actually needed
+  - how: shell
+    script: |
+      dnf -y upgrade --setopt=allow_vendor_change=1 --allowerasing
+    # Before testing-farm artifacts for the main dependencies is setup
+    order: 36
+    when: initiator == packit
+
 execute:
     how: tmt
 
