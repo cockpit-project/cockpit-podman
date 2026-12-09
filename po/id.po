@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 11:29+0000\n"
+"POT-Creation-Date: 2026-12-07 12:03+0000\n"
 "PO-Revision-Date: 2026-04-20 02:34+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/"
@@ -26,126 +26,332 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.17\n"
 
-#: src/Env.jsx:22
-msgid "Key must not be empty"
-msgstr "Kunci tidak boleh kosong"
+#: src/ContainerCheckpointModal.jsx:33
+msgid "Failed to checkpoint container $0"
+msgstr "Gagal melakukan checkpoint pada kontainer ( $0 )"
 
-#: src/Env.jsx:24
-msgid "Key must not begin with a digit"
-msgstr "Kunci tidak boleh diawali dengan digit"
+#: src/ContainerCheckpointModal.jsx:46
+msgid "Checkpoint container $0"
+msgstr "Checkpoint kontainer ( $0 )"
 
-#: src/Env.jsx:26
-msgid "Key contains invalid characters"
-msgstr "Kunci mengandung karakter tidak valid"
+#: src/ContainerCheckpointModal.jsx:49 src/ContainerRestoreModal.jsx:52
+msgid "Keep all temporary checkpoint files"
+msgstr "Simpan semua file checkpoint sementara"
 
-#: src/Env.jsx:67
-msgid "Key"
-msgstr "Kunci"
+#: src/ContainerCheckpointModal.jsx:51
+msgid "Leave running after writing checkpoint to disk"
+msgstr "Biarkan tetap berjalan setelah menulis checkpoint ke disk"
 
-#: src/Env.jsx:83
-msgid "Value"
-msgstr "Nilai"
+#: src/ContainerCheckpointModal.jsx:54
+msgid "Support preserving established TCP connections"
+msgstr "Dukungan mempertahankan koneksi TCP yang sudah terjalin"
 
-#: src/Env.jsx:101 src/PublishPort.jsx:135 src/Volume.jsx:87
-msgid "Remove item"
-msgstr "Hapus item"
+#: src/ContainerCheckpointModal.jsx:63 src/Containers.jsx:246
+msgid "Checkpoint"
+msgstr "Checkpoint"
 
-#: src/util.tsx:41 src/util.tsx:44 src/ContainerDetails.jsx:18
-msgid "Exited"
-msgstr "Keluar"
-
-#: src/util.tsx:41 src/util.tsx:44
-msgid "Paused"
-msgstr "Dijeda"
-
-#: src/util.tsx:41 src/util.tsx:44
-msgid "Stopped"
-msgstr "Dihentikan"
-
-#: src/util.tsx:41
-msgid "Removing"
-msgstr "Sedang menghapus"
-
-#: src/util.tsx:41
-msgid "Configured"
-msgstr "Dikonfigurasi"
-
-#: src/util.tsx:41 src/util.tsx:44 src/PruneUnusedContainersModal.jsx:69
-#: src/Images.jsx:191 src/ImageHistory.jsx:34 src/ContainerDetails.jsx:81
-msgid "Created"
-msgstr "Dibuat"
-
-#: src/util.tsx:41 src/ImageRunModal.jsx:63 src/ContainerHealthLogs.jsx:30
-#: src/Containers.jsx:198 src/Containers.jsx:213 src/PodActions.jsx:152
-msgid "Restart"
-msgstr "Mulai ulang"
-
-#: src/util.tsx:41 src/util.tsx:44 src/ImageUsedBy.jsx:37
-msgid "Running"
-msgstr "Berjalan"
-
-#: src/util.tsx:44
-msgid "Error"
-msgstr "Kesalahan"
-
-#: src/Notification.tsx:38 src/Images.jsx:62
-msgid "Error message"
-msgstr "Pesan kesalahan"
-
-#: src/ContainerDeleteModal.jsx:26
-msgid "Failed to remove container $0"
-msgstr "Gagal menghapus kontainer ( $0 )"
-
-#: src/ContainerDeleteModal.jsx:36 src/ForceRemoveModal.jsx:22
-msgid "Delete $0?"
-msgstr "Hapus ( $0 )?"
-
-#: src/ContainerDeleteModal.jsx:40
-msgid "Deleting a container will erase all data in it."
-msgstr "Menghapus kontainer akan menghapus semua data di dalamnya."
-
-#: src/ContainerDeleteModal.jsx:43 src/Images.jsx:459 src/Containers.jsx:290
-#: src/PodActions.jsx:68 src/PodActions.jsx:215
-msgid "Delete"
-msgstr "Hapus"
-
-#: src/ContainerDeleteModal.jsx:44 src/PruneUnusedImagesModal.jsx:113
-#: src/ContainerCommitModal.jsx:167 src/ImageDeleteModal.jsx:126
-#: src/ImageSearchModal.jsx:226 src/ContainerRenameModal.jsx:100
-#: src/PodCreateModal.jsx:223 src/ImageRunModal.jsx:1233
-#: src/PruneUnusedContainersModal.jsx:112 src/ContainerRestoreModal.jsx:73
-#: src/ContainerCheckpointModal.jsx:67 src/PodActions.jsx:72
-#: src/ForceRemoveModal.jsx:34
+#: src/ContainerCheckpointModal.jsx:67 src/PruneUnusedContainersModal.jsx:112
+#: src/ForceRemoveModal.jsx:34 src/ContainerRenameModal.jsx:100
+#: src/ImageSearchModal.jsx:226 src/PodActions.jsx:72
+#: src/PodCreateModal.jsx:223 src/ContainerRestoreModal.jsx:73
+#: src/ContainerCommitModal.jsx:167 src/ImageRunModal.jsx:1233
+#: src/ImageDeleteModal.jsx:126 src/ContainerDeleteModal.jsx:44
+#: src/PruneUnusedImagesModal.jsx:113
 msgid "Cancel"
 msgstr "Batal"
 
-#: src/PruneUnusedImagesModal.jsx:38
-msgid "Delete unused system images:"
-msgstr "Hapus image sistem yang tidak digunakan:"
+#: src/PruneUnusedContainersModal.jsx:35 src/Containers.jsx:519 src/app.jsx:51
+#: src/app.jsx:677 src/Images.jsx:145
+msgid "system"
+msgstr "sistem"
 
-#: src/PruneUnusedImagesModal.jsx:39
-msgid "Delete unused images of user $0:"
-msgstr "Hapus image tidak digunakan milik pengguna ( $0 ):"
+#: src/PruneUnusedContainersModal.jsx:35 src/Containers.jsx:519
+#: src/Images.jsx:145
+msgid "user:"
+msgstr "pengguna:"
 
-#: src/PruneUnusedImagesModal.jsx:55 src/ContainerIntegration.jsx:124
-msgid "Show more"
-msgstr "Tampilkan lebih banyak"
+#: src/PruneUnusedContainersModal.jsx:61
+msgid "Failed to prune unused containers"
+msgstr "Gagal memangkas kontainer yang tidak digunakan"
 
-#: src/PruneUnusedImagesModal.jsx:74
-msgid "Failed to prune unused images"
-msgstr "Gagal memangkas image yang tidak digunakan"
+#: src/PruneUnusedContainersModal.jsx:68 src/PodCreateModal.jsx:153
+#: src/ImageRunModal.jsx:810
+msgid "Name"
+msgstr "Nama"
 
-#: src/PruneUnusedImagesModal.jsx:91 src/Images.jsx:385
-msgid "Prune unused images"
-msgstr "Pangkas image yang tidak digunakan"
+#: src/PruneUnusedContainersModal.jsx:69 src/util.tsx:41 src/util.tsx:44
+#: src/ImageHistory.jsx:34 src/ContainerDetails.jsx:81 src/Images.jsx:191
+msgid "Created"
+msgstr "Dibuat"
 
-#: src/PruneUnusedImagesModal.jsx:107 src/PruneUnusedImagesModal.jsx:111
-msgid "Pruning images"
-msgstr "Memangkas image"
+#: src/PruneUnusedContainersModal.jsx:75 src/Containers.jsx:772
+#: src/AutoUpdateModal.jsx:121 src/ImageSearchModal.jsx:147
+#: src/ContainerHeader.tsx:32 src/PodCreateModal.jsx:171
+#: src/ImageRunModal.jsx:831 src/Images.jsx:190
+msgid "Owner"
+msgstr "Pemilik"
 
-#: src/PruneUnusedImagesModal.jsx:111 src/PruneUnusedContainersModal.jsx:110
+#: src/PruneUnusedContainersModal.jsx:94 src/Containers.jsx:341
+msgid "Prune unused containers"
+msgstr "Pangkas kontainer yang tidak digunakan"
+
+#: src/PruneUnusedContainersModal.jsx:96
+msgid "Removes selected non-running containers"
+msgstr "Menghapus kontainer yang dipilih yang tidak sedang berjalan"
+
+#: src/PruneUnusedContainersModal.jsx:106
+#: src/PruneUnusedContainersModal.jsx:110
+msgid "Pruning containers"
+msgstr "Memangkas kontainer"
+
+#: src/PruneUnusedContainersModal.jsx:110 src/PruneUnusedImagesModal.jsx:111
 msgid "Prune"
 msgstr "Pangkas"
+
+#: src/Containers.jsx:63
+msgid "Failed to force remove container $0"
+msgstr "Gagal memaksa menghapus kontainer ( $0 )"
+
+#: src/Containers.jsx:73
+msgid "Deleting a running container will erase all data in it."
+msgstr ""
+"Menghapus kontainer yang sedang berjalan akan menghapus semua data di "
+"dalamnya."
+
+#: src/Containers.jsx:88
+msgid "Failed to stop container $0"
+msgstr "Gagal menghentikan kontainer ( $0 )"
+
+#: src/Containers.jsx:97
+msgid "Failed to stop quadlet $0"
+msgstr "Gagal menghentikan quadlet $0"
+
+#: src/Containers.jsx:106
+msgid "Failed to start quadlet $0"
+msgstr "Gagal memulai quadlet $0"
+
+#: src/Containers.jsx:112
+msgid "Failed to start container $0"
+msgstr "Gagal memulai kontainer ( $0 )"
+
+#: src/Containers.jsx:121
+msgid "Failed to resume container $0"
+msgstr "Gagal melanjutkan kontainer ( $0 )"
+
+#: src/Containers.jsx:129
+msgid "Failed to pause container $0"
+msgstr "Gagal menjeda kontainer ( $0 )"
+
+#: src/Containers.jsx:147
+msgid "Failed to restart container $0"
+msgstr "Gagal memulai ulang kontainer ( $0 )"
+
+#: src/Containers.jsx:155
+msgid "Failed to restart quadlet $0"
+msgstr "Gagal memulai ulang quadlet $0"
+
+#: src/Containers.jsx:183 src/ContainerRenameModal.jsx:95
+msgid "Rename"
+msgstr "Ganti nama"
+
+#: src/Containers.jsx:195 src/Containers.jsx:206 src/ContainerHealthLogs.jsx:31
+#: src/PodActions.jsx:137 src/ImageRunModal.jsx:64
+msgid "Stop"
+msgstr "Hentikan"
+
+#: src/Containers.jsx:199 src/Containers.jsx:214 src/ContainerHealthLogs.jsx:30
+#: src/util.tsx:41 src/PodActions.jsx:152 src/ImageRunModal.jsx:63
+msgid "Restart"
+msgstr "Mulai ulang"
+
+#: src/Containers.jsx:210 src/ContainerHealthLogs.jsx:32 src/PodActions.jsx:145
+#: src/ImageRunModal.jsx:65
+msgid "Force stop"
+msgstr "Paksa hentikan"
+
+#: src/Containers.jsx:218 src/PodActions.jsx:160
+msgid "Force restart"
+msgstr "Paksa mulai ulang"
+
+#: src/Containers.jsx:226 src/PodActions.jsx:199
+msgid "Pause"
+msgstr "Jeda"
+
+#: src/Containers.jsx:233 src/PodActions.jsx:184
+msgid "Resume"
+msgstr "Lanjutkan"
+
+#: src/Containers.jsx:256 src/PodActions.jsx:169
+msgid "Start"
+msgstr "Mulai"
+
+#: src/Containers.jsx:267 src/ContainerRestoreModal.jsx:69
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: src/Containers.jsx:282 src/ContainerCommitModal.jsx:154
+msgid "Commit"
+msgstr "Commit"
+
+#: src/Containers.jsx:291 src/PodActions.jsx:68 src/PodActions.jsx:215
+#: src/ContainerDeleteModal.jsx:43 src/Images.jsx:459
+msgid "Delete"
+msgstr "Hapus"
+
+#: src/Containers.jsx:313
+msgid "Healthy"
+msgstr "Sehat"
+
+#: src/Containers.jsx:315
+msgid "Unhealthy"
+msgstr "Tidak sehat"
+
+#: src/Containers.jsx:317
+msgid "Checking health"
+msgstr "Memeriksa kesehatan"
+
+#: src/Containers.jsx:331 src/AutoUpdateModal.jsx:116
+msgid "Auto update"
+msgstr ""
+
+#: src/Containers.jsx:356
+msgid "Terminal not available"
+msgstr "Terminal tidak tersedia"
+
+#: src/Containers.jsx:356
+msgid "This browser does not support WebGL2."
+msgstr "Browser ini tidak mendukung WebGL2."
+
+#: src/Containers.jsx:361
+msgid "View $0 logs"
+msgstr "Lihat log ( $0 )"
+
+#: src/Containers.jsx:456 src/Containers.jsx:457
+msgid "not available"
+msgstr "tidak tersedia"
+
+#: src/Containers.jsx:456 src/Containers.jsx:457
+msgid "n/a"
+msgstr "n/a"
+
+#
+#: src/Containers.jsx:477
+msgid "$0% of $1 limit"
+msgstr "( $0 )% dari batas ( $1 )"
+
+#: src/Containers.jsx:493 src/Containers.jsx:1051
+msgid "service"
+msgstr "layanan"
+
+#: src/Containers.jsx:544 src/ImageRunModal.jsx:828 src/Images.jsx:161
+msgid "Details"
+msgstr "Detail"
+
+#: src/Containers.jsx:551 src/ImageRunModal.jsx:1043
+msgid "Integration"
+msgstr "Integrasi"
+
+#: src/Containers.jsx:556 src/ContainerHealthLogs.jsx:92
+msgid "Logs"
+msgstr "Log"
+
+#: src/Containers.jsx:570
+msgid "Console"
+msgstr "Konsol"
+
+#: src/Containers.jsx:588 src/ImageRunModal.jsx:1084
+msgid "Health check"
+msgstr "Pemeriksaan kesehatan"
+
+#: src/Containers.jsx:652 src/Containers.jsx:655 src/Containers.jsx:773
+msgid "CPU"
+msgstr "CPU"
+
+#: src/Containers.jsx:659 src/Containers.jsx:662 src/Containers.jsx:774
+msgid "Memory"
+msgstr "Memori"
+
+#: src/Containers.jsx:670
+msgid "Click to see published ports"
+msgstr "Klik untuk melihat port yang dipublikasikan"
+
+#: src/Containers.jsx:679
+msgid "ports"
+msgstr "port"
+
+#: src/Containers.jsx:685
+msgid "Click to see volumes"
+msgstr "Klik untuk melihat volume"
+
+#: src/Containers.jsx:694
+msgid "volumes"
+msgstr "volume"
+
+#: src/Containers.jsx:771 src/AutoUpdateModal.jsx:105
+msgid "Container"
+msgstr "Kontainer"
+
+#: src/Containers.jsx:775 src/ContainerDetails.jsx:86
+msgid "State"
+msgstr "Status"
+
+#: src/Containers.jsx:776
+msgid "Actions"
+msgstr "Tindakan"
+
+#: src/Containers.jsx:784
+msgid "No containers"
+msgstr "Tidak ada kontainer"
+
+#: src/Containers.jsx:785
+msgid "No containers in this pod"
+msgstr "Tidak ada kontainer di pod ini"
+
+#: src/Containers.jsx:787 src/ImageUsedBy.jsx:15 src/Images.jsx:198
+msgid "Loading..."
+msgstr "Memuat..."
+
+#: src/Containers.jsx:789
+msgid "No containers that match the current filter"
+msgstr "Tidak ada kontainer yang cocok dengan filter saat ini"
+
+#: src/Containers.jsx:791
+msgid "No running containers"
+msgstr "Tidak ada kontainer yang berjalan"
+
+#: src/Containers.jsx:920
+msgid "Show"
+msgstr "Tampilkan"
+
+#: src/Containers.jsx:924 src/ContainerHeader.tsx:39 src/ImageRunModal.jsx:769
+#: src/ImageDeleteModal.jsx:105
+msgid "All"
+msgstr "Semua"
+
+#: src/Containers.jsx:925
+msgid "Only running"
+msgstr "Hanya yang berjalan"
+
+#: src/Containers.jsx:933 src/PodCreateModal.jsx:212
+msgid "Create pod"
+msgstr "Buat pod"
+
+#: src/Containers.jsx:941 src/ImageRunModal.jsx:1219 src/Images.jsx:439
+#: src/Images.jsx:448
+msgid "Create container"
+msgstr "Buat kontainer"
+
+#: src/Containers.jsx:978 src/Containers.jsx:984 src/Containers.jsx:1019
+msgid "Containers"
+msgstr "Kontainer"
+
+#: src/Containers.jsx:1030
+msgid "Create container in pod"
+msgstr "Buat kontainer dalam pod"
+
+#: src/Containers.jsx:1050
+msgid "pod"
+msgstr "pod"
 
 #: src/PublishPort.jsx:26
 msgid "Must be a valid IP address"
@@ -207,111 +413,253 @@ msgstr "TCP"
 msgid "UDP"
 msgstr "UDP"
 
-#: src/ContainerCommitModal.jsx:40
-msgid "Image name is required"
-msgstr "Nama image wajib diisi"
+#: src/PublishPort.jsx:135 src/Env.jsx:101 src/Volume.jsx:87
+msgid "Remove item"
+msgstr "Hapus item"
 
-#: src/ContainerCommitModal.jsx:49
-msgid "Image name is not unique"
-msgstr "Nama image tidak unik"
+#: src/ContainerHealthLogs.jsx:25
+msgid "$0 second"
+msgid_plural "$0 seconds"
+msgstr[0] "( $0 ) detik"
 
-#: src/ContainerCommitModal.jsx:86
-msgid "Failed to commit container $0"
-msgstr "Gagal melakukan commit pada kontainer ( $0 )"
+#: src/ContainerHealthLogs.jsx:29 src/ImageRunModal.jsx:62
+msgid "No action"
+msgstr "Tidak ada tindakan"
 
-#: src/ContainerCommitModal.jsx:95
-msgid "New image name"
-msgstr "Nama image baru"
+#: src/ContainerHealthLogs.jsx:46 src/AutoUpdateModal.jsx:107
+msgid "Status"
+msgstr "Status"
 
-#: src/ContainerCommitModal.jsx:103 src/ImageSearchModal.jsx:213
-msgid "Tag"
-msgstr "Tag"
-
-#: src/ContainerCommitModal.jsx:110
-msgid "Author"
-msgstr "Penulis"
-
-#: src/ContainerCommitModal.jsx:112
-msgid "Example, Your Name <yourname@example.com>"
-msgstr "Contoh, Nama Anda <yourname@example.com>"
-
-#: src/ContainerCommitModal.jsx:117 src/ImageDetails.jsx:56
-#: src/ImageRunModal.jsx:928 src/ImageRunModal.jsx:1086
-#: src/ContainerHealthLogs.jsx:50 src/ContainerDetails.jsx:44
+#: src/ContainerHealthLogs.jsx:50 src/ImageDetails.jsx:56
+#: src/ContainerCommitModal.jsx:117 src/ImageRunModal.jsx:928
+#: src/ImageRunModal.jsx:1086 src/ContainerDetails.jsx:44
 msgid "Command"
 msgstr "Perintah"
 
-#: src/ContainerCommitModal.jsx:123
-msgid "Options"
-msgstr "Opsi"
+#: src/ContainerHealthLogs.jsx:54 src/ImageRunModal.jsx:1092
+msgid "Interval"
+msgstr "Interval"
 
-#: src/ContainerCommitModal.jsx:127
-msgid "Pause container when creating image"
-msgstr "Jeda kontainer saat membuat image"
+#: src/ContainerHealthLogs.jsx:58 src/ImageRunModal.jsx:1161
+msgid "Retries"
+msgstr "Percobaan ulang"
 
-#: src/ContainerCommitModal.jsx:131
+#: src/ContainerHealthLogs.jsx:62 src/ImageRunModal.jsx:1138
+msgid "Start period"
+msgstr "Periode mulai"
+
+#: src/ContainerHealthLogs.jsx:66 src/ImageRunModal.jsx:1115
+msgid "Timeout"
+msgstr "Batas waktu"
+
+#: src/ContainerHealthLogs.jsx:70 src/ImageRunModal.jsx:1181
+msgid "When unhealthy"
+msgstr "Saat tidak sehat"
+
+#: src/ContainerHealthLogs.jsx:74
+msgid "Failing streak"
+msgstr "Rangkaian kegagalan"
+
+#: src/ContainerHealthLogs.jsx:84
+msgid "Failed to run health check on container $0"
+msgstr "Gagal menjalankan pemeriksaan kesehatan pada kontainer ( $0 )"
+
+#: src/ContainerHealthLogs.jsx:88
+msgid "Run health check"
+msgstr "Jalankan pemeriksaan kesehatan"
+
+#: src/ContainerHealthLogs.jsx:95
+msgid "Last 5 runs"
+msgstr "5 eksekusi terakhir"
+
+#: src/ContainerHealthLogs.jsx:95
+msgid "Started at"
+msgstr "Dimulai pada"
+
+#: src/ContainerHealthLogs.jsx:105
+msgid "Passed health run"
+msgstr "Eksekusi pemeriksaan kesehatan berhasil"
+
+#: src/ContainerHealthLogs.jsx:105
+msgid "Failed health run"
+msgstr "Eksekusi pemeriksaan kesehatan gagal"
+
+#: src/AutoUpdateModal.jsx:26
+msgid "Failed"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:27
+msgid "Rolled back"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:28
+msgid "Updated"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:29
+#, fuzzy
+#| msgid "not available"
+msgid "Update available"
+msgstr "tidak tersedia"
+
+#: src/AutoUpdateModal.jsx:30
+msgid "Up to date"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:106 src/ImageRunModal.jsx:881
+#: src/ContainerDetails.jsx:39 src/Images.jsx:189
+msgid "Image"
+msgstr "Image"
+
+#: src/AutoUpdateModal.jsx:119 src/util.tsx:44
+msgid "Error"
+msgstr "Kesalahan"
+
+#: src/AutoUpdateModal.jsx:125 src/PodCreateModal.jsx:175
+#: src/ImageRunModal.jsx:838 src/ImageRunModal.jsx:873
+msgid "System"
+msgstr "Sistem"
+
+#: src/AutoUpdateModal.jsx:125 src/PodCreateModal.jsx:175
+#: src/ImageRunModal.jsx:873
+msgid "User:"
+msgstr "Pengguna:"
+
+#: src/AutoUpdateModal.jsx:137
+#, fuzzy
+#| msgid "Loading..."
+msgid "Updating..."
+msgstr "Memuat..."
+
+#: src/AutoUpdateModal.jsx:145
+#, fuzzy
+#| msgid "No containers"
+msgid "No auto-update containers"
+msgstr "Tidak ada kontainer"
+
+#: src/AutoUpdateModal.jsx:146
+msgid "There are no containers with an auto-update configuration."
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:147
+msgid "Checking for updates..."
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:154
+msgid "Update"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:160
+msgid "Close"
+msgstr ""
+
+#: src/ContainerTerminal.jsx:250
+msgid "Container is not running"
+msgstr "Kontainer tidak sedang berjalan"
+
+#: src/ContainerTerminal.jsx:254
+msgid "Error occurred while connecting console"
+msgstr "Terjadi kesalahan saat menyambungkan konsol"
+
+#: src/ForceRemoveModal.jsx:22 src/ContainerDeleteModal.jsx:36
+msgid "Delete $0?"
+msgstr "Hapus ( $0 )?"
+
+#: src/ForceRemoveModal.jsx:32 src/PodActions.jsx:68
+msgid "Force delete"
+msgstr "Paksa hapus"
+
+#: src/Env.jsx:22
+msgid "Key must not be empty"
+msgstr "Kunci tidak boleh kosong"
+
+#: src/Env.jsx:24
+msgid "Key must not begin with a digit"
+msgstr "Kunci tidak boleh diawali dengan digit"
+
+#: src/Env.jsx:26
+msgid "Key contains invalid characters"
+msgstr "Kunci mengandung karakter tidak valid"
+
+#: src/Env.jsx:67
+msgid "Key"
+msgstr "Kunci"
+
+#: src/Env.jsx:83
+msgid "Value"
+msgstr "Nilai"
+
+#: src/ContainerRenameModal.jsx:32 src/ContainerRenameModal.jsx:43
+msgid "Container name is required."
+msgstr "Nama kontainer wajib diisi."
+
+#: src/ContainerRenameModal.jsx:36 src/PodCreateModal.jsx:122
 msgid ""
-"Docker format is useful when sharing the image with Docker or Moby Engine"
+"Invalid characters. Name can only contain letters, numbers, and certain "
+"punctuation (_ . -)."
 msgstr ""
-"Format Docker berguna saat membagikan image dengan Docker atau Moby Engine"
+"Karakter tidak valid. Nama hanya boleh berisi huruf, angka, dan tanda baca "
+"tertentu (_ . -)."
 
-#: src/ContainerCommitModal.jsx:132
-msgid "Use legacy Docker format"
-msgstr "Gunakan format Docker lama"
+#: src/ContainerRenameModal.jsx:52
+msgid "Failed to rename container $0"
+msgstr "Gagal mengganti nama kontainer ( $0 )"
 
-#: src/ContainerCommitModal.jsx:142
-msgid "Commit container"
-msgstr "Commit kontainer"
+#: src/ContainerRenameModal.jsx:66
+msgid "New container name"
+msgstr "Nama kontainer baru"
 
-#: src/ContainerCommitModal.jsx:143
-msgid "Create a new image based on the current state of the $0 container."
-msgstr "Buat image baru berdasarkan status saat ini dari kontainer ( $0 )."
+#: src/ContainerRenameModal.jsx:84
+msgid "Rename container $0"
+msgstr "Ganti nama kontainer ( $0 )"
 
-#: src/ContainerCommitModal.jsx:154 src/Containers.jsx:281
-msgid "Commit"
-msgstr "Commit"
+#: src/app.jsx:51
+msgid "user"
+msgstr "pengguna"
 
-#: src/ContainerCommitModal.jsx:161
-msgid "Force commit"
-msgstr "Paksa commit"
+#: src/app.jsx:690 src/ImageRunModal.jsx:855
+msgid "User"
+msgstr "Pengguna"
 
-#: src/ImageDeleteModal.jsx:53
-msgid "Failed to force remove image $0"
-msgstr "Gagal memaksa menghapus image ( $0 )"
+#: src/app.jsx:842
+msgid "Podman service failed"
+msgstr "Layanan Podman gagal"
 
-#: src/ImageDeleteModal.jsx:65
-msgid "intermediate image"
-msgstr "image perantara"
+#: src/app.jsx:846
+msgid "Troubleshoot"
+msgstr "Pemecahan masalah"
 
-#: src/ImageDeleteModal.jsx:79
-msgid "Failed to remove image $0"
-msgstr "Gagal menghapus image ( $0 )"
+#: src/ImageDetails.jsx:34
+msgid "Description"
+msgstr "Deskripsi"
 
-#: src/ImageDeleteModal.jsx:85
-msgid "intermediate"
-msgstr "perantara"
+#: src/ImageDetails.jsx:40
+msgid "Version"
+msgstr "Versi"
 
-#: src/ImageDeleteModal.jsx:98
-msgid "Delete $0 image?"
-msgstr "Hapus image ( $0 )?"
+#: src/ImageDetails.jsx:46
+msgid "Links"
+msgstr "Tautan"
 
-#: src/ImageDeleteModal.jsx:103
-msgid "Multiple tags exist for this image. Select the tagged images to delete."
-msgstr ""
-"Ada beberapa tag untuk image ini. Pilih image bertag yang akan dihapus."
+#: src/ImageDetails.jsx:49
+msgid "Documentation"
+msgstr "Dokumentasi"
 
-#: src/ImageDeleteModal.jsx:105 src/ImageRunModal.jsx:769
-#: src/ContainerHeader.tsx:39 src/Containers.jsx:900
-msgid "All"
-msgstr "Semua"
+#: src/ImageDetails.jsx:62 src/ImageRunModal.jsx:923
+msgid "Entrypoint"
+msgstr "Titik masuk"
 
-#: src/ImageDeleteModal.jsx:124
-msgid "Delete image"
-msgstr "Hapus image"
+#: src/ImageDetails.jsx:68
+msgid "Tags"
+msgstr "Tag"
 
-#: src/ImageDeleteModal.jsx:124
-msgid "Delete tagged images"
-msgstr "Hapus image bertag"
+#: src/ImageDetails.jsx:74 src/Images.jsx:194
+msgid "Used by"
+msgstr "Digunakan oleh"
+
+#: src/ImageDetails.jsx:80 src/ContainerIntegration.jsx:151
+msgid "Ports"
+msgstr "Port"
 
 #: src/ImageSearchModal.jsx:97 src/ImageRunModal.jsx:389
 msgid "Failed to search for new images"
@@ -328,12 +676,6 @@ msgstr "Gagal mencari image."
 #: src/ImageSearchModal.jsx:142
 msgid "Search for an image"
 msgstr "Cari sebuah image"
-
-#: src/ImageSearchModal.jsx:147 src/PodCreateModal.jsx:171
-#: src/ImageRunModal.jsx:831 src/PruneUnusedContainersModal.jsx:75
-#: src/Images.jsx:190 src/ContainerHeader.tsx:32 src/Containers.jsx:756
-msgid "Owner"
-msgstr "Pemilik"
 
 #: src/ImageSearchModal.jsx:158
 msgid "Search for"
@@ -372,91 +714,145 @@ msgstr "Tidak ada hasil untuk ( $0 )"
 msgid "Retry another term."
 msgstr "Coba istilah lain."
 
+#: src/ImageSearchModal.jsx:213 src/ContainerCommitModal.jsx:103
+msgid "Tag"
+msgstr "Tag"
+
 #: src/ImageSearchModal.jsx:223
 msgid "Download"
 msgstr "Unduh"
 
-#: src/ImageDetails.jsx:34
-msgid "Description"
-msgstr "Deskripsi"
+#: src/util.tsx:41 src/util.tsx:44 src/ContainerDetails.jsx:18
+msgid "Exited"
+msgstr "Keluar"
 
-#: src/ImageDetails.jsx:40
-msgid "Version"
-msgstr "Versi"
+#: src/util.tsx:41 src/util.tsx:44
+msgid "Paused"
+msgstr "Dijeda"
 
-#: src/ImageDetails.jsx:46
-msgid "Links"
-msgstr "Tautan"
+#: src/util.tsx:41 src/util.tsx:44
+msgid "Stopped"
+msgstr "Dihentikan"
 
-#: src/ImageDetails.jsx:49
-msgid "Documentation"
-msgstr "Dokumentasi"
+#: src/util.tsx:41
+msgid "Removing"
+msgstr "Sedang menghapus"
 
-#: src/ImageDetails.jsx:62 src/ImageRunModal.jsx:923
-msgid "Entrypoint"
-msgstr "Titik masuk"
+#: src/util.tsx:41
+msgid "Configured"
+msgstr "Dikonfigurasi"
 
-#: src/ImageDetails.jsx:68
-msgid "Tags"
-msgstr "Tag"
+#: src/util.tsx:41 src/util.tsx:44 src/ImageUsedBy.jsx:37
+msgid "Running"
+msgstr "Berjalan"
 
-#: src/ImageDetails.jsx:74 src/Images.jsx:194
-msgid "Used by"
-msgstr "Digunakan oleh"
+#: src/Volume.jsx:26
+msgid "Container path must not be empty"
+msgstr "Jalur kontainer tidak boleh kosong"
 
-#: src/ImageDetails.jsx:80 src/ContainerIntegration.jsx:151
-msgid "Ports"
-msgstr "Port"
+#: src/Volume.jsx:39
+msgid "Host path"
+msgstr "Jalur host"
 
-#: src/ContainerRenameModal.jsx:32 src/ContainerRenameModal.jsx:43
-msgid "Container name is required."
-msgstr "Nama kontainer wajib diisi."
+#: src/Volume.jsx:53
+msgid "Container path"
+msgstr "Jalur kontainer"
 
-#: src/ContainerRenameModal.jsx:36 src/PodCreateModal.jsx:122
-msgid ""
-"Invalid characters. Name can only contain letters, numbers, and certain "
-"punctuation (_ . -)."
-msgstr ""
-"Karakter tidak valid. Nama hanya boleh berisi huruf, angka, dan tanda baca "
-"tertentu (_ . -)."
+#: src/Volume.jsx:67
+msgid "Mode"
+msgstr "Mode"
 
-#: src/ContainerRenameModal.jsx:52
-msgid "Failed to rename container $0"
-msgstr "Gagal mengganti nama kontainer ( $0 )"
+#: src/Volume.jsx:69
+msgid "Writable"
+msgstr "Dapat ditulis"
 
-#: src/ContainerRenameModal.jsx:66
-msgid "New container name"
-msgstr "Nama kontainer baru"
+#: src/Volume.jsx:74
+msgid "SELinux"
+msgstr "SELinux"
 
-#: src/ContainerRenameModal.jsx:84
-msgid "Rename container $0"
-msgstr "Ganti nama kontainer ( $0 )"
+#: src/Volume.jsx:78
+msgid "No label"
+msgstr "Tanpa label"
 
-#: src/ContainerRenameModal.jsx:95 src/Containers.jsx:182
-msgid "Rename"
-msgstr "Ganti nama"
+#: src/Volume.jsx:79
+msgid "Shared"
+msgstr "Dibagikan"
+
+#: src/Volume.jsx:80
+msgid "Private"
+msgstr "Pribadi"
+
+#: src/ContainerHeader.tsx:46
+msgid "Type to filter…"
+msgstr "Ketik untuk memfilter…"
+
+#: src/ImageHistory.jsx:34
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#: src/ImageHistory.jsx:34
+msgid "Size"
+msgstr "Ukuran"
+
+#: src/ImageHistory.jsx:34
+msgid "Comments"
+msgstr "Komentar"
+
+#: src/ImageHistory.jsx:60
+msgid "Unable to load image history"
+msgstr "Tidak dapat memuat riwayat image"
+
+#: src/ImageHistory.jsx:60 src/ContainerIntegration.jsx:135
+msgid "Loading details..."
+msgstr "Memuat detail..."
+
+#: src/PodActions.jsx:48
+msgid "Force delete pod $0?"
+msgstr "Paksa hapus pod ( $0 )?"
+
+#: src/PodActions.jsx:49
+msgid "Delete pod $0?"
+msgstr "Hapus pod ( $0 )?"
+
+#: src/PodActions.jsx:53
+msgid "An error occurred"
+msgstr "Terjadi kesalahan"
+
+#: src/PodActions.jsx:55
+msgid "Empty pod $0 will be permanently removed."
+msgstr "Pod kosong ( $0 ) akan dihapus secara permanen."
+
+#: src/PodActions.jsx:59
+msgid "Deleting this pod will remove the following containers:"
+msgstr "Menghapus pod ini akan menghapus kontainer berikut:"
+
+#: src/PodActions.jsx:85 src/PodActions.jsx:91
+msgid "Failed to start pod $0"
+msgstr "Gagal memulai pod ( $0 )"
+
+#: src/PodActions.jsx:100 src/PodActions.jsx:107
+msgid "Failed to stop pod $0"
+msgstr "Gagal menghentikan pod ( $0 )"
+
+#: src/PodActions.jsx:117 src/PodActions.jsx:124
+msgid "Failed to restart pod $0"
+msgstr "Gagal memulai ulang pod ( $0 )"
+
+#: src/PodActions.jsx:180
+msgid "Failed to resume pod $0"
+msgstr "Gagal melanjutkan pod ( $0 )"
+
+#: src/PodActions.jsx:195
+msgid "Failed to pause pod $0"
+msgstr "Gagal menjeda pod ( $0 )"
 
 #: src/PodCreateModal.jsx:97
 msgid "Pod failed to be created"
 msgstr "Pod gagal dibuat"
 
-#: src/PodCreateModal.jsx:153 src/ImageRunModal.jsx:810
-#: src/PruneUnusedContainersModal.jsx:68
-msgid "Name"
-msgstr "Nama"
-
 #: src/PodCreateModal.jsx:156
 msgid "Pod name"
 msgstr "Nama pod"
-
-#: src/PodCreateModal.jsx:175 src/ImageRunModal.jsx:838
-#: src/ImageRunModal.jsx:873
-msgid "System"
-msgstr "Sistem"
-
-#: src/PodCreateModal.jsx:175 src/ImageRunModal.jsx:873
-msgid "User:"
-msgstr "Pengguna:"
 
 #: src/PodCreateModal.jsx:183 src/ImageRunModal.jsx:1046
 msgid "No ports exposed"
@@ -483,31 +879,87 @@ msgstr "Volume"
 msgid "Add volume"
 msgstr "Tambahkan volume"
 
-#: src/PodCreateModal.jsx:212 src/Containers.jsx:909
-msgid "Create pod"
-msgstr "Buat pod"
-
 #: src/PodCreateModal.jsx:220 src/ImageRunModal.jsx:1230
 msgid "Create"
 msgstr "Buat"
 
-#: src/ContainerLogs.jsx:46
-msgid "Loading logs..."
-msgstr "Memuat log..."
+#: src/Notification.tsx:38 src/Images.jsx:62
+msgid "Error message"
+msgstr "Pesan kesalahan"
 
-#: src/ImageRunModal.jsx:62 src/ContainerHealthLogs.jsx:29
-msgid "No action"
-msgstr "Tidak ada tindakan"
+#: src/ContainerRestoreModal.jsx:36
+msgid "Failed to restore container $0"
+msgstr "Gagal memulihkan kontainer ( $0 )"
 
-#: src/ImageRunModal.jsx:64 src/ContainerHealthLogs.jsx:31
-#: src/Containers.jsx:194 src/Containers.jsx:205 src/PodActions.jsx:137
-msgid "Stop"
-msgstr "Hentikan"
+#: src/ContainerRestoreModal.jsx:49
+msgid "Restore container $0"
+msgstr "Pulihkan kontainer ( $0 )"
 
-#: src/ImageRunModal.jsx:65 src/ContainerHealthLogs.jsx:32
-#: src/Containers.jsx:209 src/PodActions.jsx:145
-msgid "Force stop"
-msgstr "Paksa hentikan"
+#: src/ContainerRestoreModal.jsx:54
+msgid "Restore with established TCP connections"
+msgstr "Pulihkan dengan koneksi TCP yang sudah terjalin"
+
+#: src/ContainerRestoreModal.jsx:57
+msgid "Ignore IP address if set statically"
+msgstr "Abaikan alamat IP jika disetel secara statis"
+
+#: src/ContainerRestoreModal.jsx:60
+msgid "Ignore MAC address if set statically"
+msgstr "Abaikan alamat MAC jika disetel secara statis"
+
+#: src/ContainerCommitModal.jsx:40
+msgid "Image name is required"
+msgstr "Nama image wajib diisi"
+
+#: src/ContainerCommitModal.jsx:49
+msgid "Image name is not unique"
+msgstr "Nama image tidak unik"
+
+#: src/ContainerCommitModal.jsx:86
+msgid "Failed to commit container $0"
+msgstr "Gagal melakukan commit pada kontainer ( $0 )"
+
+#: src/ContainerCommitModal.jsx:95
+msgid "New image name"
+msgstr "Nama image baru"
+
+#: src/ContainerCommitModal.jsx:110
+msgid "Author"
+msgstr "Penulis"
+
+#: src/ContainerCommitModal.jsx:112
+msgid "Example, Your Name <yourname@example.com>"
+msgstr "Contoh, Nama Anda <yourname@example.com>"
+
+#: src/ContainerCommitModal.jsx:123
+msgid "Options"
+msgstr "Opsi"
+
+#: src/ContainerCommitModal.jsx:127
+msgid "Pause container when creating image"
+msgstr "Jeda kontainer saat membuat image"
+
+#: src/ContainerCommitModal.jsx:131
+msgid ""
+"Docker format is useful when sharing the image with Docker or Moby Engine"
+msgstr ""
+"Format Docker berguna saat membagikan image dengan Docker atau Moby Engine"
+
+#: src/ContainerCommitModal.jsx:132
+msgid "Use legacy Docker format"
+msgstr "Gunakan format Docker lama"
+
+#: src/ContainerCommitModal.jsx:142
+msgid "Commit container"
+msgstr "Commit kontainer"
+
+#: src/ContainerCommitModal.jsx:143
+msgid "Create a new image based on the current state of the $0 container."
+msgstr "Buat image baru berdasarkan status saat ini dari kontainer ( $0 )."
+
+#: src/ContainerCommitModal.jsx:161
+msgid "Force commit"
+msgstr "Paksa commit"
 
 #: src/ImageRunModal.jsx:252
 msgid "Container failed to be started"
@@ -557,10 +1009,6 @@ msgstr "Lokal"
 msgid "Container name"
 msgstr "Nama kontainer"
 
-#: src/ImageRunModal.jsx:828 src/Images.jsx:161 src/Containers.jsx:528
-msgid "Details"
-msgstr "Detail"
-
 #: src/ImageRunModal.jsx:833
 msgid "Owner help"
 msgstr "Bantuan pemilik"
@@ -581,10 +1029,6 @@ msgstr "Dukungan checkpoint dan pemulihan"
 msgid "Ports under 1024 can be mapped"
 msgstr "Port di bawah 1024 dapat dipetakan"
 
-#: src/ImageRunModal.jsx:855 src/app.jsx:690
-msgid "User"
-msgstr "Pengguna"
-
 #: src/ImageRunModal.jsx:858
 msgid "Ideal for development"
 msgstr "Ideal untuk pengembangan"
@@ -592,10 +1036,6 @@ msgstr "Ideal untuk pengembangan"
 #: src/ImageRunModal.jsx:861
 msgid "Restricted by user account permissions"
 msgstr "Dibatasi oleh izin akun pengguna"
-
-#: src/ImageRunModal.jsx:881 src/Images.jsx:189 src/ContainerDetails.jsx:39
-msgid "Image"
-msgstr "Image"
 
 #: src/ImageRunModal.jsx:883
 msgid "Image selection help"
@@ -726,10 +1166,6 @@ msgstr "Kurangi percobaan ulang maksimum"
 msgid "Increase maximum retries"
 msgstr "Tingkatkan percobaan ulang maksimum"
 
-#: src/ImageRunModal.jsx:1043 src/Containers.jsx:535
-msgid "Integration"
-msgstr "Integrasi"
-
 #: src/ImageRunModal.jsx:1068
 msgid "No environment variables specified"
 msgstr "Tidak ada variabel lingkungan yang ditentukan"
@@ -748,14 +1184,6 @@ msgid ""
 msgstr ""
 "Tempel satu atau lebih baris pasangan kunci=nilai ke bidang mana pun untuk "
 "impor massal"
-
-#: src/ImageRunModal.jsx:1084 src/Containers.jsx:572
-msgid "Health check"
-msgstr "Pemeriksaan kesehatan"
-
-#: src/ImageRunModal.jsx:1092 src/ContainerHealthLogs.jsx:54
-msgid "Interval"
-msgstr "Interval"
 
 #: src/ImageRunModal.jsx:1094
 msgid "Health check interval help"
@@ -778,10 +1206,6 @@ msgstr "Tingkatkan interval"
 msgid "seconds"
 msgstr "detik"
 
-#: src/ImageRunModal.jsx:1115 src/ContainerHealthLogs.jsx:66
-msgid "Timeout"
-msgstr "Batas waktu"
-
 #: src/ImageRunModal.jsx:1117
 msgid "Health check timeout help"
 msgstr "Bantuan batas waktu pemeriksaan kesehatan"
@@ -802,10 +1226,6 @@ msgstr "Kurangi batas waktu"
 msgid "Increase timeout"
 msgstr "Tingkatkan batas waktu"
 
-#: src/ImageRunModal.jsx:1138 src/ContainerHealthLogs.jsx:62
-msgid "Start period"
-msgstr "Periode mulai"
-
 #: src/ImageRunModal.jsx:1140
 msgid "Health check start period help"
 msgstr "Bantuan periode mulai pemeriksaan kesehatan"
@@ -821,10 +1241,6 @@ msgstr "Kurangi periode mulai"
 #: src/ImageRunModal.jsx:1154
 msgid "Increase start period"
 msgstr "Tingkatkan periode mulai"
-
-#: src/ImageRunModal.jsx:1161 src/ContainerHealthLogs.jsx:58
-msgid "Retries"
-msgstr "Percobaan ulang"
 
 #: src/ImageRunModal.jsx:1163
 msgid "Health check retries help"
@@ -846,10 +1262,6 @@ msgstr "Kurangi percobaan ulang"
 msgid "Increase retries"
 msgstr "Tingkatkan percobaan ulang"
 
-#: src/ImageRunModal.jsx:1181 src/ContainerHealthLogs.jsx:70
-msgid "When unhealthy"
-msgstr "Saat tidak sehat"
-
 #: src/ImageRunModal.jsx:1183
 msgid "Health failure check action help"
 msgstr "Bantuan tindakan saat pemeriksaan gagal karena kesehatan"
@@ -862,158 +1274,122 @@ msgstr "Tindakan yang diambil setelah kontainer beralih ke status tidak sehat."
 msgid "Create container in $0"
 msgstr "Buat kontainer di ( $0 )"
 
-#: src/ImageRunModal.jsx:1219 src/Images.jsx:439 src/Images.jsx:448
-#: src/Containers.jsx:917
-msgid "Create container"
-msgstr "Buat kontainer"
-
 #: src/ImageRunModal.jsx:1226
 msgid "Create and run"
 msgstr "Buat dan jalankan"
 
-#: src/Volume.jsx:26
-msgid "Container path must not be empty"
-msgstr "Jalur kontainer tidak boleh kosong"
+#: src/ContainerIntegration.jsx:83
+msgid "Read-write access"
+msgstr "Akses baca-tulis"
 
-#: src/Volume.jsx:39
-msgid "Host path"
-msgstr "Jalur host"
+#: src/ContainerIntegration.jsx:84
+msgid "Read-only access"
+msgstr "Akses hanya-baca"
 
-#: src/Volume.jsx:53
-msgid "Container path"
-msgstr "Jalur kontainer"
+#: src/ContainerIntegration.jsx:124
+msgid "Show less"
+msgstr "Tampilkan lebih sedikit"
 
-#: src/Volume.jsx:67
-msgid "Mode"
-msgstr "Mode"
+#: src/ContainerIntegration.jsx:124 src/PruneUnusedImagesModal.jsx:55
+msgid "Show more"
+msgstr "Tampilkan lebih banyak"
 
-#: src/Volume.jsx:69
-msgid "Writable"
-msgstr "Dapat ditulis"
+#: src/ImageUsedBy.jsx:17
+msgid "No containers are using this image"
+msgstr "Tidak ada kontainer yang menggunakan image ini"
 
-#: src/Volume.jsx:74
-msgid "SELinux"
-msgstr "SELinux"
+#: src/ContainerLogs.jsx:46
+msgid "Loading logs..."
+msgstr "Memuat log..."
 
-#: src/Volume.jsx:78
-msgid "No label"
-msgstr "Tanpa label"
+#: src/ImageDeleteModal.jsx:53
+msgid "Failed to force remove image $0"
+msgstr "Gagal memaksa menghapus image ( $0 )"
 
-#: src/Volume.jsx:79
-msgid "Shared"
-msgstr "Dibagikan"
+#: src/ImageDeleteModal.jsx:65
+msgid "intermediate image"
+msgstr "image perantara"
 
-#: src/Volume.jsx:80
-msgid "Private"
-msgstr "Pribadi"
+#: src/ImageDeleteModal.jsx:79
+msgid "Failed to remove image $0"
+msgstr "Gagal menghapus image ( $0 )"
 
-#: src/PruneUnusedContainersModal.jsx:35 src/app.jsx:51 src/app.jsx:677
-#: src/Images.jsx:145 src/Containers.jsx:503
-msgid "system"
-msgstr "sistem"
+#: src/ImageDeleteModal.jsx:85
+msgid "intermediate"
+msgstr "perantara"
 
-#: src/PruneUnusedContainersModal.jsx:35 src/Images.jsx:145
-#: src/Containers.jsx:503
-msgid "user:"
-msgstr "pengguna:"
+#: src/ImageDeleteModal.jsx:98
+msgid "Delete $0 image?"
+msgstr "Hapus image ( $0 )?"
 
-#: src/PruneUnusedContainersModal.jsx:61
-msgid "Failed to prune unused containers"
-msgstr "Gagal memangkas kontainer yang tidak digunakan"
+#: src/ImageDeleteModal.jsx:103
+msgid "Multiple tags exist for this image. Select the tagged images to delete."
+msgstr ""
+"Ada beberapa tag untuk image ini. Pilih image bertag yang akan dihapus."
 
-#: src/PruneUnusedContainersModal.jsx:94 src/Containers.jsx:330
-msgid "Prune unused containers"
-msgstr "Pangkas kontainer yang tidak digunakan"
+#: src/ImageDeleteModal.jsx:124
+msgid "Delete image"
+msgstr "Hapus image"
 
-#: src/PruneUnusedContainersModal.jsx:96
-msgid "Removes selected non-running containers"
-msgstr "Menghapus kontainer yang dipilih yang tidak sedang berjalan"
+#: src/ImageDeleteModal.jsx:124
+msgid "Delete tagged images"
+msgstr "Hapus image bertag"
 
-#: src/PruneUnusedContainersModal.jsx:106
-#: src/PruneUnusedContainersModal.jsx:110
-msgid "Pruning containers"
-msgstr "Memangkas kontainer"
+#: src/ContainerDeleteModal.jsx:26
+msgid "Failed to remove container $0"
+msgstr "Gagal menghapus kontainer ( $0 )"
 
-#: src/ContainerHealthLogs.jsx:25
-msgid "$0 second"
-msgid_plural "$0 seconds"
-msgstr[0] "( $0 ) detik"
+#: src/ContainerDeleteModal.jsx:40
+msgid "Deleting a container will erase all data in it."
+msgstr "Menghapus kontainer akan menghapus semua data di dalamnya."
 
-#: src/ContainerHealthLogs.jsx:46
-msgid "Status"
-msgstr "Status"
+#: src/ContainerDetails.jsx:16
+msgid "Up since:"
+msgstr "Aktif sejak:"
 
-#: src/ContainerHealthLogs.jsx:74
-msgid "Failing streak"
-msgstr "Rangkaian kegagalan"
+#: src/ContainerDetails.jsx:35 src/Images.jsx:192
+msgid "ID"
+msgstr "ID"
 
-#: src/ContainerHealthLogs.jsx:84
-msgid "Failed to run health check on container $0"
-msgstr "Gagal menjalankan pemeriksaan kesehatan pada kontainer ( $0 )"
+#: src/ContainerDetails.jsx:50
+msgid "systemd service"
+msgstr "layanan systemd"
 
-#: src/ContainerHealthLogs.jsx:88
-msgid "Run health check"
-msgstr "Jalankan pemeriksaan kesehatan"
+#: src/ContainerDetails.jsx:54
+msgid "View $0"
+msgstr "Lihat ( $0 )"
 
-#: src/ContainerHealthLogs.jsx:92 src/Containers.jsx:540
-msgid "Logs"
-msgstr "Log"
+#: src/ContainerDetails.jsx:68
+msgid "Gateway"
+msgstr "Gateway"
 
-#: src/ContainerHealthLogs.jsx:95
-msgid "Last 5 runs"
-msgstr "5 eksekusi terakhir"
+#: src/ContainerDetails.jsx:72
+msgid "MAC address"
+msgstr "Alamat MAC"
 
-#: src/ContainerHealthLogs.jsx:95
-msgid "Started at"
-msgstr "Dimulai pada"
+#: src/ContainerDetails.jsx:90
+msgid "Latest checkpoint"
+msgstr "Checkpoint terbaru"
 
-#: src/ContainerHealthLogs.jsx:105
-msgid "Passed health run"
-msgstr "Eksekusi pemeriksaan kesehatan berhasil"
+#: src/PruneUnusedImagesModal.jsx:38
+msgid "Delete unused system images:"
+msgstr "Hapus image sistem yang tidak digunakan:"
 
-#: src/ContainerHealthLogs.jsx:105
-msgid "Failed health run"
-msgstr "Eksekusi pemeriksaan kesehatan gagal"
+#: src/PruneUnusedImagesModal.jsx:39
+msgid "Delete unused images of user $0:"
+msgstr "Hapus image tidak digunakan milik pengguna ( $0 ):"
 
-#: src/ContainerRestoreModal.jsx:36
-msgid "Failed to restore container $0"
-msgstr "Gagal memulihkan kontainer ( $0 )"
+#: src/PruneUnusedImagesModal.jsx:74
+msgid "Failed to prune unused images"
+msgstr "Gagal memangkas image yang tidak digunakan"
 
-#: src/ContainerRestoreModal.jsx:49
-msgid "Restore container $0"
-msgstr "Pulihkan kontainer ( $0 )"
+#: src/PruneUnusedImagesModal.jsx:91 src/Images.jsx:385
+msgid "Prune unused images"
+msgstr "Pangkas image yang tidak digunakan"
 
-#: src/ContainerRestoreModal.jsx:52 src/ContainerCheckpointModal.jsx:49
-msgid "Keep all temporary checkpoint files"
-msgstr "Simpan semua file checkpoint sementara"
-
-#: src/ContainerRestoreModal.jsx:54
-msgid "Restore with established TCP connections"
-msgstr "Pulihkan dengan koneksi TCP yang sudah terjalin"
-
-#: src/ContainerRestoreModal.jsx:57
-msgid "Ignore IP address if set statically"
-msgstr "Abaikan alamat IP jika disetel secara statis"
-
-#: src/ContainerRestoreModal.jsx:60
-msgid "Ignore MAC address if set statically"
-msgstr "Abaikan alamat MAC jika disetel secara statis"
-
-#: src/ContainerRestoreModal.jsx:69 src/Containers.jsx:266
-msgid "Restore"
-msgstr "Pulihkan"
-
-#: src/app.jsx:51
-msgid "user"
-msgstr "pengguna"
-
-#: src/app.jsx:842
-msgid "Podman service failed"
-msgstr "Layanan Podman gagal"
-
-#: src/app.jsx:846
-msgid "Troubleshoot"
-msgstr "Pemecahan masalah"
+#: src/PruneUnusedImagesModal.jsx:107 src/PruneUnusedImagesModal.jsx:111
+msgid "Pruning images"
+msgstr "Memangkas image"
 
 #: src/Images.jsx:60
 msgid "Failed to download image $0:$1"
@@ -1032,10 +1408,6 @@ msgstr[0] "( $0 ) kontainer"
 msgid "History"
 msgstr "Riwayat"
 
-#: src/Images.jsx:192 src/ContainerDetails.jsx:35
-msgid "ID"
-msgstr "ID"
-
 #: src/Images.jsx:193
 msgid "Disk space"
 msgstr "Ruang disk"
@@ -1043,10 +1415,6 @@ msgstr "Ruang disk"
 #: src/Images.jsx:196
 msgid "No images"
 msgstr "Tidak ada image"
-
-#: src/Images.jsx:198 src/Containers.jsx:771 src/ImageUsedBy.jsx:15
-msgid "Loading..."
-msgstr "Memuat..."
 
 #: src/Images.jsx:200
 msgid "No images that match the current filter"
@@ -1097,317 +1465,6 @@ msgstr "Tarik semua image"
 #: src/Images.jsx:453
 msgid "Pull"
 msgstr "Tarik"
-
-#: src/ContainerTerminal.jsx:250
-msgid "Container is not running"
-msgstr "Kontainer tidak sedang berjalan"
-
-#: src/ContainerTerminal.jsx:254
-msgid "Error occurred while connecting console"
-msgstr "Terjadi kesalahan saat menyambungkan konsol"
-
-#: src/ContainerCheckpointModal.jsx:33
-msgid "Failed to checkpoint container $0"
-msgstr "Gagal melakukan checkpoint pada kontainer ( $0 )"
-
-#: src/ContainerCheckpointModal.jsx:46
-msgid "Checkpoint container $0"
-msgstr "Checkpoint kontainer ( $0 )"
-
-#: src/ContainerCheckpointModal.jsx:51
-msgid "Leave running after writing checkpoint to disk"
-msgstr "Biarkan tetap berjalan setelah menulis checkpoint ke disk"
-
-#: src/ContainerCheckpointModal.jsx:54
-msgid "Support preserving established TCP connections"
-msgstr "Dukungan mempertahankan koneksi TCP yang sudah terjalin"
-
-#: src/ContainerCheckpointModal.jsx:63 src/Containers.jsx:245
-msgid "Checkpoint"
-msgstr "Checkpoint"
-
-#: src/ContainerHeader.tsx:46
-msgid "Type to filter…"
-msgstr "Ketik untuk memfilter…"
-
-#: src/ImageHistory.jsx:34
-msgid "Created by"
-msgstr "Dibuat oleh"
-
-#: src/ImageHistory.jsx:34
-msgid "Size"
-msgstr "Ukuran"
-
-#: src/ImageHistory.jsx:34
-msgid "Comments"
-msgstr "Komentar"
-
-#: src/ImageHistory.jsx:60
-msgid "Unable to load image history"
-msgstr "Tidak dapat memuat riwayat image"
-
-#: src/ImageHistory.jsx:60 src/ContainerIntegration.jsx:135
-msgid "Loading details..."
-msgstr "Memuat detail..."
-
-#: src/Containers.jsx:62
-msgid "Failed to force remove container $0"
-msgstr "Gagal memaksa menghapus kontainer ( $0 )"
-
-#: src/Containers.jsx:72
-msgid "Deleting a running container will erase all data in it."
-msgstr ""
-"Menghapus kontainer yang sedang berjalan akan menghapus semua data di "
-"dalamnya."
-
-#: src/Containers.jsx:87
-msgid "Failed to stop container $0"
-msgstr "Gagal menghentikan kontainer ( $0 )"
-
-#: src/Containers.jsx:96
-msgid "Failed to stop quadlet $0"
-msgstr "Gagal menghentikan quadlet $0"
-
-#: src/Containers.jsx:105
-msgid "Failed to start quadlet $0"
-msgstr "Gagal memulai quadlet $0"
-
-#: src/Containers.jsx:111
-msgid "Failed to start container $0"
-msgstr "Gagal memulai kontainer ( $0 )"
-
-#: src/Containers.jsx:120
-msgid "Failed to resume container $0"
-msgstr "Gagal melanjutkan kontainer ( $0 )"
-
-#: src/Containers.jsx:128
-msgid "Failed to pause container $0"
-msgstr "Gagal menjeda kontainer ( $0 )"
-
-#: src/Containers.jsx:146
-msgid "Failed to restart container $0"
-msgstr "Gagal memulai ulang kontainer ( $0 )"
-
-#: src/Containers.jsx:154
-msgid "Failed to restart quadlet $0"
-msgstr "Gagal memulai ulang quadlet $0"
-
-#: src/Containers.jsx:217 src/PodActions.jsx:160
-msgid "Force restart"
-msgstr "Paksa mulai ulang"
-
-#: src/Containers.jsx:225 src/PodActions.jsx:199
-msgid "Pause"
-msgstr "Jeda"
-
-#: src/Containers.jsx:232 src/PodActions.jsx:184
-msgid "Resume"
-msgstr "Lanjutkan"
-
-#: src/Containers.jsx:255 src/PodActions.jsx:169
-msgid "Start"
-msgstr "Mulai"
-
-#: src/Containers.jsx:312
-msgid "Healthy"
-msgstr "Sehat"
-
-#: src/Containers.jsx:314
-msgid "Unhealthy"
-msgstr "Tidak sehat"
-
-#: src/Containers.jsx:316
-msgid "Checking health"
-msgstr "Memeriksa kesehatan"
-
-#: src/Containers.jsx:345
-msgid "Terminal not available"
-msgstr "Terminal tidak tersedia"
-
-#: src/Containers.jsx:345
-msgid "This browser does not support WebGL2."
-msgstr "Browser ini tidak mendukung WebGL2."
-
-#: src/Containers.jsx:350
-msgid "View $0 logs"
-msgstr "Lihat log ( $0 )"
-
-#: src/Containers.jsx:440 src/Containers.jsx:441
-msgid "not available"
-msgstr "tidak tersedia"
-
-#: src/Containers.jsx:440 src/Containers.jsx:441
-msgid "n/a"
-msgstr "n/a"
-
-#
-#: src/Containers.jsx:461
-msgid "$0% of $1 limit"
-msgstr "( $0 )% dari batas ( $1 )"
-
-#: src/Containers.jsx:477 src/Containers.jsx:1027
-msgid "service"
-msgstr "layanan"
-
-#: src/Containers.jsx:554
-msgid "Console"
-msgstr "Konsol"
-
-#: src/Containers.jsx:636 src/Containers.jsx:639 src/Containers.jsx:757
-msgid "CPU"
-msgstr "CPU"
-
-#: src/Containers.jsx:643 src/Containers.jsx:646 src/Containers.jsx:758
-msgid "Memory"
-msgstr "Memori"
-
-#: src/Containers.jsx:654
-msgid "Click to see published ports"
-msgstr "Klik untuk melihat port yang dipublikasikan"
-
-#: src/Containers.jsx:663
-msgid "ports"
-msgstr "port"
-
-#: src/Containers.jsx:669
-msgid "Click to see volumes"
-msgstr "Klik untuk melihat volume"
-
-#: src/Containers.jsx:678
-msgid "volumes"
-msgstr "volume"
-
-#: src/Containers.jsx:755
-msgid "Container"
-msgstr "Kontainer"
-
-#: src/Containers.jsx:759 src/ContainerDetails.jsx:86
-msgid "State"
-msgstr "Status"
-
-#: src/Containers.jsx:760
-msgid "Actions"
-msgstr "Tindakan"
-
-#: src/Containers.jsx:768
-msgid "No containers"
-msgstr "Tidak ada kontainer"
-
-#: src/Containers.jsx:769
-msgid "No containers in this pod"
-msgstr "Tidak ada kontainer di pod ini"
-
-#: src/Containers.jsx:773
-msgid "No containers that match the current filter"
-msgstr "Tidak ada kontainer yang cocok dengan filter saat ini"
-
-#: src/Containers.jsx:775
-msgid "No running containers"
-msgstr "Tidak ada kontainer yang berjalan"
-
-#: src/Containers.jsx:896
-msgid "Show"
-msgstr "Tampilkan"
-
-#: src/Containers.jsx:901
-msgid "Only running"
-msgstr "Hanya yang berjalan"
-
-#: src/Containers.jsx:954 src/Containers.jsx:960 src/Containers.jsx:995
-msgid "Containers"
-msgstr "Kontainer"
-
-#: src/Containers.jsx:1006
-msgid "Create container in pod"
-msgstr "Buat kontainer dalam pod"
-
-#: src/Containers.jsx:1026
-msgid "pod"
-msgstr "pod"
-
-#: src/ImageUsedBy.jsx:17
-msgid "No containers are using this image"
-msgstr "Tidak ada kontainer yang menggunakan image ini"
-
-#: src/ContainerDetails.jsx:16
-msgid "Up since:"
-msgstr "Aktif sejak:"
-
-#: src/ContainerDetails.jsx:50
-msgid "systemd service"
-msgstr "layanan systemd"
-
-#: src/ContainerDetails.jsx:54
-msgid "View $0"
-msgstr "Lihat ( $0 )"
-
-#: src/ContainerDetails.jsx:68
-msgid "Gateway"
-msgstr "Gateway"
-
-#: src/ContainerDetails.jsx:72
-msgid "MAC address"
-msgstr "Alamat MAC"
-
-#: src/ContainerDetails.jsx:90
-msgid "Latest checkpoint"
-msgstr "Checkpoint terbaru"
-
-#: src/PodActions.jsx:48
-msgid "Force delete pod $0?"
-msgstr "Paksa hapus pod ( $0 )?"
-
-#: src/PodActions.jsx:49
-msgid "Delete pod $0?"
-msgstr "Hapus pod ( $0 )?"
-
-#: src/PodActions.jsx:53
-msgid "An error occurred"
-msgstr "Terjadi kesalahan"
-
-#: src/PodActions.jsx:55
-msgid "Empty pod $0 will be permanently removed."
-msgstr "Pod kosong ( $0 ) akan dihapus secara permanen."
-
-#: src/PodActions.jsx:59
-msgid "Deleting this pod will remove the following containers:"
-msgstr "Menghapus pod ini akan menghapus kontainer berikut:"
-
-#: src/PodActions.jsx:68 src/ForceRemoveModal.jsx:32
-msgid "Force delete"
-msgstr "Paksa hapus"
-
-#: src/PodActions.jsx:85 src/PodActions.jsx:91
-msgid "Failed to start pod $0"
-msgstr "Gagal memulai pod ( $0 )"
-
-#: src/PodActions.jsx:100 src/PodActions.jsx:107
-msgid "Failed to stop pod $0"
-msgstr "Gagal menghentikan pod ( $0 )"
-
-#: src/PodActions.jsx:117 src/PodActions.jsx:124
-msgid "Failed to restart pod $0"
-msgstr "Gagal memulai ulang pod ( $0 )"
-
-#: src/PodActions.jsx:180
-msgid "Failed to resume pod $0"
-msgstr "Gagal melanjutkan pod ( $0 )"
-
-#: src/PodActions.jsx:195
-msgid "Failed to pause pod $0"
-msgstr "Gagal menjeda pod ( $0 )"
-
-#: src/ContainerIntegration.jsx:83
-msgid "Read-write access"
-msgstr "Akses baca-tulis"
-
-#: src/ContainerIntegration.jsx:84
-msgid "Read-only access"
-msgstr "Akses hanya-baca"
-
-#: src/ContainerIntegration.jsx:124
-msgid "Show less"
-msgstr "Tampilkan lebih sedikit"
 
 #: src/manifest.json:0
 msgid "Podman containers"
