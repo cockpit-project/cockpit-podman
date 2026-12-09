@@ -35,6 +35,10 @@ jobs:
       centos-stream-9-aarch64: {}
       centos-stream-10-x86_64:
         distros: ["centos-stream-10", "CentOS-Stream-10-image-mode"]
+    tf_extra_params:
+      settings:
+        pipeline:
+          type: tmt-multihost
 
   - job: copr_build
     trigger: pull_request
