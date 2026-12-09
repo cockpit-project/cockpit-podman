@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 11:29+0000\n"
+"POT-Creation-Date: 2026-12-07 12:03+0000\n"
 "PO-Revision-Date: 2026-05-07 03:59+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://translate.fedoraproject.org/projects/cockpit/"
@@ -26,126 +26,330 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.17.1\n"
 
-#: src/Env.jsx:22
-msgid "Key must not be empty"
-msgstr "ຄີ (Key) ຕ້ອງບໍ່ຫວ່າງເປົ່າ"
+#: src/ContainerCheckpointModal.jsx:33
+msgid "Failed to checkpoint container $0"
+msgstr "ບໍ່ສາມາດສ້າງເຊັກພອຍໃຫ້ຄອນເທນເນີ $0"
 
-#: src/Env.jsx:24
-msgid "Key must not begin with a digit"
-msgstr "ຄີ (Key) ຕ້ອງບໍ່ຂຶ້ນຕົ້ນດ້ວຍຕົວເລກ"
+#: src/ContainerCheckpointModal.jsx:46
+msgid "Checkpoint container $0"
+msgstr "ສ້າງເຊັກພອຍໃຫ້ຄອນເທນເນີ $0"
 
-#: src/Env.jsx:26
-msgid "Key contains invalid characters"
-msgstr "ຄີ (Key) ມີຕົວອັກສອນທີ່ບໍ່ຖືກຕ້ອງ"
+#: src/ContainerCheckpointModal.jsx:49 src/ContainerRestoreModal.jsx:52
+msgid "Keep all temporary checkpoint files"
+msgstr "ເກັບໄຟລ໌ເຊັກພອຍຊົ່ວຄາວທັງໝົດໄວ້"
 
-#: src/Env.jsx:67
-msgid "Key"
-msgstr "ຄີ (Key)"
+#: src/ContainerCheckpointModal.jsx:51
+msgid "Leave running after writing checkpoint to disk"
+msgstr "ໃຫ້ເຮັດວຽກຕໍ່ໄປຫຼັງຈາກບັນທຶກເຊັກພອຍລົງດິສກ໌ແລ້ວ"
 
-#: src/Env.jsx:83
-msgid "Value"
-msgstr "ຄ່າ (Value)"
+#: src/ContainerCheckpointModal.jsx:54
+msgid "Support preserving established TCP connections"
+msgstr "ຮອງຮັບການຮັກສາການເຊື່ອມຕໍ່ TCP ທີ່ສ້າງໄວ້ແລ້ວ"
 
-#: src/Env.jsx:101 src/PublishPort.jsx:135 src/Volume.jsx:87
-msgid "Remove item"
-msgstr "ລຶບລາຍການອອກ"
+#: src/ContainerCheckpointModal.jsx:63 src/Containers.jsx:246
+msgid "Checkpoint"
+msgstr "ເຊັກພອຍ (Checkpoint)"
 
-#: src/util.tsx:41 src/util.tsx:44 src/ContainerDetails.jsx:18
-msgid "Exited"
-msgstr "ອອກແລ້ວ"
-
-#: src/util.tsx:41 src/util.tsx:44
-msgid "Paused"
-msgstr "ພັກຊົ່ວຄາວຢູ່"
-
-#: src/util.tsx:41 src/util.tsx:44
-msgid "Stopped"
-msgstr "ຢຸດແລ້ວ"
-
-#: src/util.tsx:41
-msgid "Removing"
-msgstr "ກຳລັງລຶບອອກ"
-
-#: src/util.tsx:41
-msgid "Configured"
-msgstr "ຕັ້ງຄ່າແລ້ວ"
-
-#: src/util.tsx:41 src/util.tsx:44 src/PruneUnusedContainersModal.jsx:69
-#: src/Images.jsx:191 src/ImageHistory.jsx:34 src/ContainerDetails.jsx:81
-msgid "Created"
-msgstr "ສ້າງແລ້ວ"
-
-#: src/util.tsx:41 src/ImageRunModal.jsx:63 src/ContainerHealthLogs.jsx:30
-#: src/Containers.jsx:198 src/Containers.jsx:213 src/PodActions.jsx:152
-msgid "Restart"
-msgstr "ເລີ່ມຕົ້ນໃໝ່ (Restart)"
-
-#: src/util.tsx:41 src/util.tsx:44 src/ImageUsedBy.jsx:37
-msgid "Running"
-msgstr "ກຳລັງເຮັດວຽກ"
-
-#: src/util.tsx:44
-msgid "Error"
-msgstr "ຂໍ້ຜິດພາດ"
-
-#: src/Notification.tsx:38 src/Images.jsx:62
-msgid "Error message"
-msgstr "ຂໍ້ຄວາມຜິດພາດ"
-
-#: src/ContainerDeleteModal.jsx:26
-msgid "Failed to remove container $0"
-msgstr "ບໍ່ສາມາດລຶບຄອນເທນເນີ $0"
-
-#: src/ContainerDeleteModal.jsx:36 src/ForceRemoveModal.jsx:22
-msgid "Delete $0?"
-msgstr "ລຶບ $0 ບໍ່?"
-
-#: src/ContainerDeleteModal.jsx:40
-msgid "Deleting a container will erase all data in it."
-msgstr "ການລຶບຄອນເທນເນີຈະເຮັດໃຫ້ຂໍ້ມູນທັງໝົດໃນນັ້ນຖືກລຶບອອກ."
-
-#: src/ContainerDeleteModal.jsx:43 src/Images.jsx:459 src/Containers.jsx:290
-#: src/PodActions.jsx:68 src/PodActions.jsx:215
-msgid "Delete"
-msgstr "ລຶບ"
-
-#: src/ContainerDeleteModal.jsx:44 src/PruneUnusedImagesModal.jsx:113
-#: src/ContainerCommitModal.jsx:167 src/ImageDeleteModal.jsx:126
-#: src/ImageSearchModal.jsx:226 src/ContainerRenameModal.jsx:100
-#: src/PodCreateModal.jsx:223 src/ImageRunModal.jsx:1233
-#: src/PruneUnusedContainersModal.jsx:112 src/ContainerRestoreModal.jsx:73
-#: src/ContainerCheckpointModal.jsx:67 src/PodActions.jsx:72
-#: src/ForceRemoveModal.jsx:34
+#: src/ContainerCheckpointModal.jsx:67 src/PruneUnusedContainersModal.jsx:112
+#: src/ForceRemoveModal.jsx:34 src/ContainerRenameModal.jsx:100
+#: src/ImageSearchModal.jsx:226 src/PodActions.jsx:72
+#: src/PodCreateModal.jsx:223 src/ContainerRestoreModal.jsx:73
+#: src/ContainerCommitModal.jsx:167 src/ImageRunModal.jsx:1233
+#: src/ImageDeleteModal.jsx:126 src/ContainerDeleteModal.jsx:44
+#: src/PruneUnusedImagesModal.jsx:113
 msgid "Cancel"
 msgstr "ຍົກເລີກ"
 
-#: src/PruneUnusedImagesModal.jsx:38
-msgid "Delete unused system images:"
-msgstr "ລຶບອິເມຈຂອງລະບົບທີ່ບໍ່ໄດ້ໃຊ້:"
+#: src/PruneUnusedContainersModal.jsx:35 src/Containers.jsx:519 src/app.jsx:51
+#: src/app.jsx:677 src/Images.jsx:145
+msgid "system"
+msgstr "ລະບົບ"
 
-#: src/PruneUnusedImagesModal.jsx:39
-msgid "Delete unused images of user $0:"
-msgstr "ລຶບອິເມຈທີ່ບໍ່ໄດ້ໃຊ້ຂອງຜູ້ໃຊ້ $0:"
+#: src/PruneUnusedContainersModal.jsx:35 src/Containers.jsx:519
+#: src/Images.jsx:145
+msgid "user:"
+msgstr "ຜູ້ໃຊ້:"
 
-#: src/PruneUnusedImagesModal.jsx:55 src/ContainerIntegration.jsx:124
-msgid "Show more"
-msgstr "ສະແດງເພີ່ມເຕີມ"
+#: src/PruneUnusedContainersModal.jsx:61
+msgid "Failed to prune unused containers"
+msgstr "ບໍ່ສາມາດລ້າງຄອນເທນເນີທີ່ບໍ່ໄດ້ໃຊ້"
 
-#: src/PruneUnusedImagesModal.jsx:74
-msgid "Failed to prune unused images"
-msgstr "ບໍ່ສາມາດລ້າງອິເມຈທີ່ບໍ່ໄດ້ໃຊ້"
+#: src/PruneUnusedContainersModal.jsx:68 src/PodCreateModal.jsx:153
+#: src/ImageRunModal.jsx:810
+msgid "Name"
+msgstr "ຊື່"
 
-#: src/PruneUnusedImagesModal.jsx:91 src/Images.jsx:385
-msgid "Prune unused images"
-msgstr "ລ້າງອິເມຈທີ່ບໍ່ໄດ້ໃຊ້"
+#: src/PruneUnusedContainersModal.jsx:69 src/util.tsx:41 src/util.tsx:44
+#: src/ImageHistory.jsx:34 src/ContainerDetails.jsx:81 src/Images.jsx:191
+msgid "Created"
+msgstr "ສ້າງແລ້ວ"
 
-#: src/PruneUnusedImagesModal.jsx:107 src/PruneUnusedImagesModal.jsx:111
-msgid "Pruning images"
-msgstr "ກຳລັງລ້າງອິເມຈ"
+#: src/PruneUnusedContainersModal.jsx:75 src/Containers.jsx:772
+#: src/AutoUpdateModal.jsx:121 src/ImageSearchModal.jsx:147
+#: src/ContainerHeader.tsx:32 src/PodCreateModal.jsx:171
+#: src/ImageRunModal.jsx:831 src/Images.jsx:190
+msgid "Owner"
+msgstr "ເຈົ້າຂອງ"
 
-#: src/PruneUnusedImagesModal.jsx:111 src/PruneUnusedContainersModal.jsx:110
+#: src/PruneUnusedContainersModal.jsx:94 src/Containers.jsx:341
+msgid "Prune unused containers"
+msgstr "ລ້າງຄອນເທນເນີທີ່ບໍ່ໄດ້ໃຊ້"
+
+#: src/PruneUnusedContainersModal.jsx:96
+msgid "Removes selected non-running containers"
+msgstr "ລຶບຄອນເທນເນີທີ່ເລືອກໄວ້ເຊິ່ງບໍ່ໄດ້ກຳລັງເຮັດວຽກຢູ່"
+
+#: src/PruneUnusedContainersModal.jsx:106
+#: src/PruneUnusedContainersModal.jsx:110
+msgid "Pruning containers"
+msgstr "ກຳລັງລ້າງຄອນເທນເນີ"
+
+#: src/PruneUnusedContainersModal.jsx:110 src/PruneUnusedImagesModal.jsx:111
 msgid "Prune"
 msgstr "ລ້າງຂໍ້ມູນ (Prune)"
+
+#: src/Containers.jsx:63
+msgid "Failed to force remove container $0"
+msgstr "ບໍ່ສາມາດບັງຄັບລຶບຄອນເທນເນີ $0"
+
+#: src/Containers.jsx:73
+msgid "Deleting a running container will erase all data in it."
+msgstr "ການລຶບຄອນເທນເນີທີ່ກຳລັງເຮັດວຽກຈະເຮັດໃຫ້ຂໍ້ມູນທັງໝົດໃນນັ້ນຖືກລຶບອອກ."
+
+#: src/Containers.jsx:88
+msgid "Failed to stop container $0"
+msgstr "ບໍ່ສາມາດຢຸດຄອນເທນເນີ $0"
+
+#: src/Containers.jsx:97
+msgid "Failed to stop quadlet $0"
+msgstr "ບໍ່ສາມາດຢຸດ quadlet $0"
+
+#: src/Containers.jsx:106
+msgid "Failed to start quadlet $0"
+msgstr "ບໍ່ສາມາດເລີ່ມ quadlet $0"
+
+#: src/Containers.jsx:112
+msgid "Failed to start container $0"
+msgstr "ບໍ່ສາມາດເລີ່ມຄອນເທນເນີ $0"
+
+#: src/Containers.jsx:121
+msgid "Failed to resume container $0"
+msgstr "ບໍ່ສາມາດໃຫ້ຄອນເທນເນີ $0 ເຮັດວຽກຕໍ່"
+
+#: src/Containers.jsx:129
+msgid "Failed to pause container $0"
+msgstr "ບໍ່ສາມາດພັກຄອນເທນເນີ $0 ຊົ່ວຄາວ"
+
+#: src/Containers.jsx:147
+msgid "Failed to restart container $0"
+msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນຄອນເທນເນີ $0 ໃໝ່"
+
+#: src/Containers.jsx:155
+msgid "Failed to restart quadlet $0"
+msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນ quadlet $0 ໃໝ່"
+
+#: src/Containers.jsx:183 src/ContainerRenameModal.jsx:95
+msgid "Rename"
+msgstr "ປ່ຽນຊື່"
+
+#: src/Containers.jsx:195 src/Containers.jsx:206 src/ContainerHealthLogs.jsx:31
+#: src/PodActions.jsx:137 src/ImageRunModal.jsx:64
+msgid "Stop"
+msgstr "ຢຸດ"
+
+#: src/Containers.jsx:199 src/Containers.jsx:214 src/ContainerHealthLogs.jsx:30
+#: src/util.tsx:41 src/PodActions.jsx:152 src/ImageRunModal.jsx:63
+msgid "Restart"
+msgstr "ເລີ່ມຕົ້ນໃໝ່ (Restart)"
+
+#: src/Containers.jsx:210 src/ContainerHealthLogs.jsx:32 src/PodActions.jsx:145
+#: src/ImageRunModal.jsx:65
+msgid "Force stop"
+msgstr "ບັງຄັບຢຸດ"
+
+#: src/Containers.jsx:218 src/PodActions.jsx:160
+msgid "Force restart"
+msgstr "ບັງຄັບເລີ່ມຕົ້ນໃໝ່"
+
+#: src/Containers.jsx:226 src/PodActions.jsx:199
+msgid "Pause"
+msgstr "ພັກຊົ່ວຄາວ"
+
+#: src/Containers.jsx:233 src/PodActions.jsx:184
+msgid "Resume"
+msgstr "ເຮັດວຽກຕໍ່"
+
+#: src/Containers.jsx:256 src/PodActions.jsx:169
+msgid "Start"
+msgstr "ເລີ່ມ"
+
+#: src/Containers.jsx:267 src/ContainerRestoreModal.jsx:69
+msgid "Restore"
+msgstr "ຄືນຄ່າ"
+
+#: src/Containers.jsx:282 src/ContainerCommitModal.jsx:154
+msgid "Commit"
+msgstr "ຄອມມິດ (Commit)"
+
+#: src/Containers.jsx:291 src/PodActions.jsx:68 src/PodActions.jsx:215
+#: src/ContainerDeleteModal.jsx:43 src/Images.jsx:459
+msgid "Delete"
+msgstr "ລຶບ"
+
+#: src/Containers.jsx:313
+msgid "Healthy"
+msgstr "ປົກກະຕິ (Healthy)"
+
+#: src/Containers.jsx:315
+msgid "Unhealthy"
+msgstr "ບໍ່ສົມບູນ (Unhealthy)"
+
+#: src/Containers.jsx:317
+msgid "Checking health"
+msgstr "ກຳລັງກວດສອບສຸຂະພາບລະບົບ"
+
+#: src/Containers.jsx:331 src/AutoUpdateModal.jsx:116
+msgid "Auto update"
+msgstr ""
+
+#: src/Containers.jsx:356
+msgid "Terminal not available"
+msgstr "ເທີມີນໍບໍ່ພ້ອມໃຊ້ງານ"
+
+#: src/Containers.jsx:356
+msgid "This browser does not support WebGL2."
+msgstr "ບຣາວເຊີນີ້ບໍ່ຮອງຮັບ WebGL2."
+
+#: src/Containers.jsx:361
+msgid "View $0 logs"
+msgstr "ເບິ່ງບັນທຶກລັອກ $0"
+
+#: src/Containers.jsx:456 src/Containers.jsx:457
+msgid "not available"
+msgstr "ບໍ່ພ້ອມໃຊ້ງານ"
+
+#: src/Containers.jsx:456 src/Containers.jsx:457
+msgid "n/a"
+msgstr "ບໍ່ມີຂໍ້ມູນ"
+
+#
+#: src/Containers.jsx:477
+msgid "$0% of $1 limit"
+msgstr "$0% ຈາກຂີດຈຳກັດ $1"
+
+#: src/Containers.jsx:493 src/Containers.jsx:1051
+msgid "service"
+msgstr "ບໍລິການ"
+
+#: src/Containers.jsx:544 src/ImageRunModal.jsx:828 src/Images.jsx:161
+msgid "Details"
+msgstr "ລາຍລະອຽດ"
+
+#: src/Containers.jsx:551 src/ImageRunModal.jsx:1043
+msgid "Integration"
+msgstr "ການເຊື່ອມຕໍ່ລະບົບ (Integration)"
+
+#: src/Containers.jsx:556 src/ContainerHealthLogs.jsx:92
+msgid "Logs"
+msgstr "ບັນທຶກລັອກ"
+
+#: src/Containers.jsx:570
+msgid "Console"
+msgstr "ຄອນໂຊລ"
+
+#: src/Containers.jsx:588 src/ImageRunModal.jsx:1084
+msgid "Health check"
+msgstr "ກວດສອບສຸຂະພາບລະບົບ"
+
+#: src/Containers.jsx:652 src/Containers.jsx:655 src/Containers.jsx:773
+msgid "CPU"
+msgstr "CPU"
+
+#: src/Containers.jsx:659 src/Containers.jsx:662 src/Containers.jsx:774
+msgid "Memory"
+msgstr "ໜ່ວຍຄວາມຈຳ"
+
+#: src/Containers.jsx:670
+msgid "Click to see published ports"
+msgstr "ຄລິກເພື່ອເບິ່ງພອດທີ່ເປີດໃຊ້"
+
+#: src/Containers.jsx:679
+msgid "ports"
+msgstr "ພອດ"
+
+#: src/Containers.jsx:685
+msgid "Click to see volumes"
+msgstr "ຄລິກເພື່ອເບິ່ງໂວລຸມ"
+
+#: src/Containers.jsx:694
+msgid "volumes"
+msgstr "ໂວລຸມ"
+
+#: src/Containers.jsx:771 src/AutoUpdateModal.jsx:105
+msgid "Container"
+msgstr "ຄອນເທນເນີ (Container)"
+
+#: src/Containers.jsx:775 src/ContainerDetails.jsx:86
+msgid "State"
+msgstr "ສະຖານະ"
+
+#: src/Containers.jsx:776
+msgid "Actions"
+msgstr "ການດຳເນີນການຕ່າງໆ"
+
+#: src/Containers.jsx:784
+msgid "No containers"
+msgstr "ບໍ່ມີຄອນເທນເນີ"
+
+#: src/Containers.jsx:785
+msgid "No containers in this pod"
+msgstr "ບໍ່ມີຄອນເທນເນີໃນພອດ (Pod) ນີ້"
+
+#: src/Containers.jsx:787 src/ImageUsedBy.jsx:15 src/Images.jsx:198
+msgid "Loading..."
+msgstr "ກຳລັງໂຫຼດ..."
+
+#: src/Containers.jsx:789
+msgid "No containers that match the current filter"
+msgstr "ບໍ່ມີຄອນເທນເນີທີ່ກົງກັບຕົວຕອງປັດຈຸບັນ"
+
+#: src/Containers.jsx:791
+msgid "No running containers"
+msgstr "ບໍ່ມີຄອນເທນເນີທີ່ກຳລັງເຮັດວຽກ"
+
+#: src/Containers.jsx:920
+msgid "Show"
+msgstr "ສະແດງ"
+
+#: src/Containers.jsx:924 src/ContainerHeader.tsx:39 src/ImageRunModal.jsx:769
+#: src/ImageDeleteModal.jsx:105
+msgid "All"
+msgstr "ທັງໝົດ"
+
+#: src/Containers.jsx:925
+msgid "Only running"
+msgstr "ສະເພາະທີ່ກຳລັງເຮັດວຽກ"
+
+#: src/Containers.jsx:933 src/PodCreateModal.jsx:212
+msgid "Create pod"
+msgstr "ສ້າງພອດ (Pod)"
+
+#: src/Containers.jsx:941 src/ImageRunModal.jsx:1219 src/Images.jsx:439
+#: src/Images.jsx:448
+msgid "Create container"
+msgstr "ສ້າງຄອນເທນເນີ"
+
+#: src/Containers.jsx:978 src/Containers.jsx:984 src/Containers.jsx:1019
+msgid "Containers"
+msgstr "ຄອນເທນເນີທັງໝົດ"
+
+#: src/Containers.jsx:1030
+msgid "Create container in pod"
+msgstr "ສ້າງຄອນເທນເນີໃນພອດ (Pod)"
+
+#: src/Containers.jsx:1050
+msgid "pod"
+msgstr "ພອດ (pod)"
 
 #: src/PublishPort.jsx:26
 msgid "Must be a valid IP address"
@@ -204,109 +408,252 @@ msgstr "TCP"
 msgid "UDP"
 msgstr "UDP"
 
-#: src/ContainerCommitModal.jsx:40
-msgid "Image name is required"
-msgstr "ຕ້ອງໃສ່ຊື່ອິເມຈ"
+#: src/PublishPort.jsx:135 src/Env.jsx:101 src/Volume.jsx:87
+msgid "Remove item"
+msgstr "ລຶບລາຍການອອກ"
 
-#: src/ContainerCommitModal.jsx:49
-msgid "Image name is not unique"
-msgstr "ຊື່ອິເມຈຊ້ຳກັບທີ່ມີຢູ່ແລ້ວ"
+#: src/ContainerHealthLogs.jsx:25
+msgid "$0 second"
+msgid_plural "$0 seconds"
+msgstr[0] "$0 ວິນາທີ"
 
-#: src/ContainerCommitModal.jsx:86
-msgid "Failed to commit container $0"
-msgstr "ບໍ່ສາມາດຄອມມິດຄອນເທນເນີ $0"
+#: src/ContainerHealthLogs.jsx:29 src/ImageRunModal.jsx:62
+msgid "No action"
+msgstr "ບໍ່ມີການດຳເນີນການ"
 
-#: src/ContainerCommitModal.jsx:95
-msgid "New image name"
-msgstr "ຊື່ອິເມຈໃໝ່"
+#: src/ContainerHealthLogs.jsx:46 src/AutoUpdateModal.jsx:107
+msgid "Status"
+msgstr "ສະຖານະ"
 
-#: src/ContainerCommitModal.jsx:103 src/ImageSearchModal.jsx:213
-msgid "Tag"
-msgstr "ແທັກ (Tag)"
-
-#: src/ContainerCommitModal.jsx:110
-msgid "Author"
-msgstr "ຜູ້ສ້າງ"
-
-#: src/ContainerCommitModal.jsx:112
-msgid "Example, Your Name <yourname@example.com>"
-msgstr "ຕົວຢ່າງ, ຊື່ຂອງທ່ານ <yourname@example.com>"
-
-#: src/ContainerCommitModal.jsx:117 src/ImageDetails.jsx:56
-#: src/ImageRunModal.jsx:928 src/ImageRunModal.jsx:1086
-#: src/ContainerHealthLogs.jsx:50 src/ContainerDetails.jsx:44
+#: src/ContainerHealthLogs.jsx:50 src/ImageDetails.jsx:56
+#: src/ContainerCommitModal.jsx:117 src/ImageRunModal.jsx:928
+#: src/ImageRunModal.jsx:1086 src/ContainerDetails.jsx:44
 msgid "Command"
 msgstr "ຄຳສັ່ງ"
 
-#: src/ContainerCommitModal.jsx:123
-msgid "Options"
-msgstr "ຕົວເລືອກ"
+#: src/ContainerHealthLogs.jsx:54 src/ImageRunModal.jsx:1092
+msgid "Interval"
+msgstr "ໄລຍະຫ່າງ"
 
-#: src/ContainerCommitModal.jsx:127
-msgid "Pause container when creating image"
-msgstr "ພັກຄອນເທນເນີຊົ່ວຄາວໃນຂະນະທີ່ກຳລັງສ້າງອິເມຈ"
+#: src/ContainerHealthLogs.jsx:58 src/ImageRunModal.jsx:1161
+msgid "Retries"
+msgstr "ການລອງໃໝ່"
 
-#: src/ContainerCommitModal.jsx:131
+#: src/ContainerHealthLogs.jsx:62 src/ImageRunModal.jsx:1138
+msgid "Start period"
+msgstr "ໄລຍະເວລາເລີ່ມຕົ້ນ"
+
+#: src/ContainerHealthLogs.jsx:66 src/ImageRunModal.jsx:1115
+msgid "Timeout"
+msgstr "ໝົດກຳນົດເວລາ"
+
+#: src/ContainerHealthLogs.jsx:70 src/ImageRunModal.jsx:1181
+msgid "When unhealthy"
+msgstr "ເມື່ອບໍ່ສົມບູນ (Unhealthy)"
+
+#: src/ContainerHealthLogs.jsx:74
+msgid "Failing streak"
+msgstr "ການເຮັດວຽກລົ້ມເຫຼວຢ່າງຕໍ່ເນື່ອງ"
+
+#: src/ContainerHealthLogs.jsx:84
+msgid "Failed to run health check on container $0"
+msgstr "ບໍ່ສາມາດກວດສອບສຸຂະພາບໃນຄອນເທນເນີ $0"
+
+#: src/ContainerHealthLogs.jsx:88
+msgid "Run health check"
+msgstr "ສັ່ງກວດສອບສຸຂະພາບລະບົບ"
+
+#: src/ContainerHealthLogs.jsx:95
+msgid "Last 5 runs"
+msgstr "ການເຮັດວຽກ 5 ຄັ້ງຫຼ້າສຸດ"
+
+#: src/ContainerHealthLogs.jsx:95
+msgid "Started at"
+msgstr "ເລີ່ມຕົ້ນເມື່ອ"
+
+#: src/ContainerHealthLogs.jsx:105
+msgid "Passed health run"
+msgstr "ຜ່ານການກວດສອບສຸຂະພາບລະບົບ"
+
+#: src/ContainerHealthLogs.jsx:105
+msgid "Failed health run"
+msgstr "ການກວດສອບສຸຂະພາບລະບົບລົ້ມເຫຼວ"
+
+#: src/AutoUpdateModal.jsx:26
+msgid "Failed"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:27
+msgid "Rolled back"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:28
+msgid "Updated"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:29
+#, fuzzy
+#| msgid "not available"
+msgid "Update available"
+msgstr "ບໍ່ພ້ອມໃຊ້ງານ"
+
+#: src/AutoUpdateModal.jsx:30
+msgid "Up to date"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:106 src/ImageRunModal.jsx:881
+#: src/ContainerDetails.jsx:39 src/Images.jsx:189
+msgid "Image"
+msgstr "ອິເມຈ (Image)"
+
+#: src/AutoUpdateModal.jsx:119 src/util.tsx:44
+msgid "Error"
+msgstr "ຂໍ້ຜິດພາດ"
+
+#: src/AutoUpdateModal.jsx:125 src/PodCreateModal.jsx:175
+#: src/ImageRunModal.jsx:838 src/ImageRunModal.jsx:873
+msgid "System"
+msgstr "ລະບົບ"
+
+#: src/AutoUpdateModal.jsx:125 src/PodCreateModal.jsx:175
+#: src/ImageRunModal.jsx:873
+msgid "User:"
+msgstr "ຜູ້ໃຊ້:"
+
+#: src/AutoUpdateModal.jsx:137
+#, fuzzy
+#| msgid "Loading..."
+msgid "Updating..."
+msgstr "ກຳລັງໂຫຼດ..."
+
+#: src/AutoUpdateModal.jsx:145
+#, fuzzy
+#| msgid "No containers"
+msgid "No auto-update containers"
+msgstr "ບໍ່ມີຄອນເທນເນີ"
+
+#: src/AutoUpdateModal.jsx:146
+msgid "There are no containers with an auto-update configuration."
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:147
+msgid "Checking for updates..."
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:154
+msgid "Update"
+msgstr ""
+
+#: src/AutoUpdateModal.jsx:160
+msgid "Close"
+msgstr ""
+
+#: src/ContainerTerminal.jsx:250
+msgid "Container is not running"
+msgstr "ຄອນເທນເນີບໍ່ໄດ້ກຳລັງເຮັດວຽກ"
+
+#: src/ContainerTerminal.jsx:254
+msgid "Error occurred while connecting console"
+msgstr "ເກີດຂໍ້ຜິດພາດຂຶ້ນໃນຂະນະທີ່ເຊື່ອມຕໍ່ກັບຄອນໂຊລ"
+
+#: src/ForceRemoveModal.jsx:22 src/ContainerDeleteModal.jsx:36
+msgid "Delete $0?"
+msgstr "ລຶບ $0 ບໍ່?"
+
+#: src/ForceRemoveModal.jsx:32 src/PodActions.jsx:68
+msgid "Force delete"
+msgstr "ບັງຄັບລຶບ"
+
+#: src/Env.jsx:22
+msgid "Key must not be empty"
+msgstr "ຄີ (Key) ຕ້ອງບໍ່ຫວ່າງເປົ່າ"
+
+#: src/Env.jsx:24
+msgid "Key must not begin with a digit"
+msgstr "ຄີ (Key) ຕ້ອງບໍ່ຂຶ້ນຕົ້ນດ້ວຍຕົວເລກ"
+
+#: src/Env.jsx:26
+msgid "Key contains invalid characters"
+msgstr "ຄີ (Key) ມີຕົວອັກສອນທີ່ບໍ່ຖືກຕ້ອງ"
+
+#: src/Env.jsx:67
+msgid "Key"
+msgstr "ຄີ (Key)"
+
+#: src/Env.jsx:83
+msgid "Value"
+msgstr "ຄ່າ (Value)"
+
+#: src/ContainerRenameModal.jsx:32 src/ContainerRenameModal.jsx:43
+msgid "Container name is required."
+msgstr "ຕ້ອງໃສ່ຊື່ຄອນເທນເນີ."
+
+#: src/ContainerRenameModal.jsx:36 src/PodCreateModal.jsx:122
 msgid ""
-"Docker format is useful when sharing the image with Docker or Moby Engine"
-msgstr "ຮູບແບບ Docker ແມ່ນມີປະໂຫຍດເມື່ອແບ່ງປັນອິເມຈໃຫ້ກັບ Docker ຫຼື Moby Engine"
+"Invalid characters. Name can only contain letters, numbers, and certain "
+"punctuation (_ . -)."
+msgstr ""
+"ຕົວອັກສອນບໍ່ຖືກຕ້ອງ. ຊື່ສາມາດມີໄດ້ສະເພາະຕົວໜັງສື, ຕົວເລກ, ແລະ ເຄື່ອງໝາຍວັກຕອນບາງຢ່າງ (_ . -)."
 
-#: src/ContainerCommitModal.jsx:132
-msgid "Use legacy Docker format"
-msgstr "ໃຊ້ຮູບແບບ Docker ແບບເກົ່າ"
+#: src/ContainerRenameModal.jsx:52
+msgid "Failed to rename container $0"
+msgstr "ບໍ່ສາມາດປ່ຽນຊື່ຄອນເທນເນີ $0"
 
-#: src/ContainerCommitModal.jsx:142
-msgid "Commit container"
-msgstr "ຄອມມິດຄອນເທນເນີ"
+#: src/ContainerRenameModal.jsx:66
+msgid "New container name"
+msgstr "ຊື່ຄອນເທນເນີໃໝ່"
 
-#: src/ContainerCommitModal.jsx:143
-msgid "Create a new image based on the current state of the $0 container."
-msgstr "ສ້າງອິເມຈໃໝ່ໂດຍອີງຕາມສະຖານະປັດຈຸບັນຂອງຄອນເທນເນີ $0."
+#: src/ContainerRenameModal.jsx:84
+msgid "Rename container $0"
+msgstr "ປ່ຽນຊື່ຄອນເທນເນີ $0"
 
-#: src/ContainerCommitModal.jsx:154 src/Containers.jsx:281
-msgid "Commit"
-msgstr "ຄອມມິດ (Commit)"
+#: src/app.jsx:51
+msgid "user"
+msgstr "ຜູ້ໃຊ້"
 
-#: src/ContainerCommitModal.jsx:161
-msgid "Force commit"
-msgstr "ບັງຄັບຄອມມິດ"
+#: src/app.jsx:690 src/ImageRunModal.jsx:855
+msgid "User"
+msgstr "ຜູ້ໃຊ້"
 
-#: src/ImageDeleteModal.jsx:53
-msgid "Failed to force remove image $0"
-msgstr "ບໍ່ສາມາດບັງຄັບລຶບອິເມຈ $0"
+#: src/app.jsx:842
+msgid "Podman service failed"
+msgstr "ການບໍລິການ Podman ລົ້ມເຫຼວ"
 
-#: src/ImageDeleteModal.jsx:65
-msgid "intermediate image"
-msgstr "ອິເມຈລະຫວ່າງກາງ"
+#: src/app.jsx:846
+msgid "Troubleshoot"
+msgstr "ແກ້ໄຂບັນຫາ"
 
-#: src/ImageDeleteModal.jsx:79
-msgid "Failed to remove image $0"
-msgstr "ບໍ່ສາມາດລຶບອິເມຈ $0"
+#: src/ImageDetails.jsx:34
+msgid "Description"
+msgstr "ຄຳອະທິບາຍ"
 
-#: src/ImageDeleteModal.jsx:85
-msgid "intermediate"
-msgstr "ລະຫວ່າງກາງ"
+#: src/ImageDetails.jsx:40
+msgid "Version"
+msgstr "ເວີຊັນ"
 
-#: src/ImageDeleteModal.jsx:98
-msgid "Delete $0 image?"
-msgstr "ລຶບອິເມຈ $0 ບໍ່?"
+#: src/ImageDetails.jsx:46
+msgid "Links"
+msgstr "ລີ້ງຄ໌"
 
-#: src/ImageDeleteModal.jsx:103
-msgid "Multiple tags exist for this image. Select the tagged images to delete."
-msgstr "ມີຫຼາຍແທັກ (Tag) ສຳລັບອິເມຈນີ້. ກະລຸນາເລືອກອິເມຈທີ່ມີແທັກທີ່ຕ້ອງການລຶບ."
+#: src/ImageDetails.jsx:49
+msgid "Documentation"
+msgstr "ເອກະສານແນະນຳ"
 
-#: src/ImageDeleteModal.jsx:105 src/ImageRunModal.jsx:769
-#: src/ContainerHeader.tsx:39 src/Containers.jsx:900
-msgid "All"
-msgstr "ທັງໝົດ"
+#: src/ImageDetails.jsx:62 src/ImageRunModal.jsx:923
+msgid "Entrypoint"
+msgstr "ຈຸດເລີ່ມຕົ້ນ (Entrypoint)"
 
-#: src/ImageDeleteModal.jsx:124
-msgid "Delete image"
-msgstr "ລຶບອິເມຈ"
+#: src/ImageDetails.jsx:68
+msgid "Tags"
+msgstr "ແທັກທັງໝົດ"
 
-#: src/ImageDeleteModal.jsx:124
-msgid "Delete tagged images"
-msgstr "ລຶບອິເມຈທີ່ມີແທັກ (Tag)"
+#: src/ImageDetails.jsx:74 src/Images.jsx:194
+msgid "Used by"
+msgstr "ໃຊ້ໂດຍ"
+
+#: src/ImageDetails.jsx:80 src/ContainerIntegration.jsx:151
+msgid "Ports"
+msgstr "ພອດ (Ports)"
 
 #: src/ImageSearchModal.jsx:97 src/ImageRunModal.jsx:389
 msgid "Failed to search for new images"
@@ -323,12 +670,6 @@ msgstr "ຄົ້ນຫາອິເມຈບໍ່ສຳເລັດ."
 #: src/ImageSearchModal.jsx:142
 msgid "Search for an image"
 msgstr "ຄົ້ນຫາອິເມຈ"
-
-#: src/ImageSearchModal.jsx:147 src/PodCreateModal.jsx:171
-#: src/ImageRunModal.jsx:831 src/PruneUnusedContainersModal.jsx:75
-#: src/Images.jsx:190 src/ContainerHeader.tsx:32 src/Containers.jsx:756
-msgid "Owner"
-msgstr "ເຈົ້າຂອງ"
 
 #: src/ImageSearchModal.jsx:158
 msgid "Search for"
@@ -367,90 +708,145 @@ msgstr "ບໍ່ມີຜົນການຄົ້ນຫາສຳລັບ $0"
 msgid "Retry another term."
 msgstr "ລອງໃຊ້ຄຳຄົ້ນຫາອື່ນ."
 
+#: src/ImageSearchModal.jsx:213 src/ContainerCommitModal.jsx:103
+msgid "Tag"
+msgstr "ແທັກ (Tag)"
+
 #: src/ImageSearchModal.jsx:223
 msgid "Download"
 msgstr "ດາວໂຫຼດ"
 
-#: src/ImageDetails.jsx:34
-msgid "Description"
-msgstr "ຄຳອະທິບາຍ"
+#: src/util.tsx:41 src/util.tsx:44 src/ContainerDetails.jsx:18
+msgid "Exited"
+msgstr "ອອກແລ້ວ"
 
-#: src/ImageDetails.jsx:40
-msgid "Version"
-msgstr "ເວີຊັນ"
+#: src/util.tsx:41 src/util.tsx:44
+msgid "Paused"
+msgstr "ພັກຊົ່ວຄາວຢູ່"
 
-#: src/ImageDetails.jsx:46
-msgid "Links"
-msgstr "ລີ້ງຄ໌"
+#: src/util.tsx:41 src/util.tsx:44
+msgid "Stopped"
+msgstr "ຢຸດແລ້ວ"
 
-#: src/ImageDetails.jsx:49
-msgid "Documentation"
-msgstr "ເອກະສານແນະນຳ"
+#: src/util.tsx:41
+msgid "Removing"
+msgstr "ກຳລັງລຶບອອກ"
 
-#: src/ImageDetails.jsx:62 src/ImageRunModal.jsx:923
-msgid "Entrypoint"
-msgstr "ຈຸດເລີ່ມຕົ້ນ (Entrypoint)"
+#: src/util.tsx:41
+msgid "Configured"
+msgstr "ຕັ້ງຄ່າແລ້ວ"
 
-#: src/ImageDetails.jsx:68
-msgid "Tags"
-msgstr "ແທັກທັງໝົດ"
+#: src/util.tsx:41 src/util.tsx:44 src/ImageUsedBy.jsx:37
+msgid "Running"
+msgstr "ກຳລັງເຮັດວຽກ"
 
-#: src/ImageDetails.jsx:74 src/Images.jsx:194
-msgid "Used by"
-msgstr "ໃຊ້ໂດຍ"
+#: src/Volume.jsx:26
+msgid "Container path must not be empty"
+msgstr "ເສັ້ນທາງໃນຄອນເທນເນີຕ້ອງບໍ່ຫວ່າງເປົ່າ"
 
-#: src/ImageDetails.jsx:80 src/ContainerIntegration.jsx:151
-msgid "Ports"
-msgstr "ພອດ (Ports)"
+#: src/Volume.jsx:39
+msgid "Host path"
+msgstr "ເສັ້ນທາງ (Path) ຂອງເຄື່ອງໂຮສ"
 
-#: src/ContainerRenameModal.jsx:32 src/ContainerRenameModal.jsx:43
-msgid "Container name is required."
-msgstr "ຕ້ອງໃສ່ຊື່ຄອນເທນເນີ."
+#: src/Volume.jsx:53
+msgid "Container path"
+msgstr "ເສັ້ນທາງ (Path) ໃນຄອນເທນເນີ"
 
-#: src/ContainerRenameModal.jsx:36 src/PodCreateModal.jsx:122
-msgid ""
-"Invalid characters. Name can only contain letters, numbers, and certain "
-"punctuation (_ . -)."
-msgstr ""
-"ຕົວອັກສອນບໍ່ຖືກຕ້ອງ. ຊື່ສາມາດມີໄດ້ສະເພາະຕົວໜັງສື, ຕົວເລກ, ແລະ ເຄື່ອງໝາຍວັກຕອນບາງຢ່າງ (_ . -)."
+#: src/Volume.jsx:67
+msgid "Mode"
+msgstr "ໂໝດ"
 
-#: src/ContainerRenameModal.jsx:52
-msgid "Failed to rename container $0"
-msgstr "ບໍ່ສາມາດປ່ຽນຊື່ຄອນເທນເນີ $0"
+#: src/Volume.jsx:69
+msgid "Writable"
+msgstr "ສາມາດຂຽນໄດ້"
 
-#: src/ContainerRenameModal.jsx:66
-msgid "New container name"
-msgstr "ຊື່ຄອນເທນເນີໃໝ່"
+#: src/Volume.jsx:74
+msgid "SELinux"
+msgstr "SELinux"
 
-#: src/ContainerRenameModal.jsx:84
-msgid "Rename container $0"
-msgstr "ປ່ຽນຊື່ຄອນເທນເນີ $0"
+#: src/Volume.jsx:78
+msgid "No label"
+msgstr "ບໍ່ມີປ້າຍກຳກັບ (Label)"
 
-#: src/ContainerRenameModal.jsx:95 src/Containers.jsx:182
-msgid "Rename"
-msgstr "ປ່ຽນຊື່"
+#: src/Volume.jsx:79
+msgid "Shared"
+msgstr "ໃຊ້ຮ່ວມກັນ"
+
+#: src/Volume.jsx:80
+msgid "Private"
+msgstr "ສ່ວນຕົວ (Private)"
+
+#: src/ContainerHeader.tsx:46
+msgid "Type to filter…"
+msgstr "ພິມເພື່ອຕອງຂໍ້ມູນ…"
+
+#: src/ImageHistory.jsx:34
+msgid "Created by"
+msgstr "ສ້າງໂດຍ"
+
+#: src/ImageHistory.jsx:34
+msgid "Size"
+msgstr "ຂະໜາດ"
+
+#: src/ImageHistory.jsx:34
+msgid "Comments"
+msgstr "ຄຳຄິດເຫັນ"
+
+#: src/ImageHistory.jsx:60
+msgid "Unable to load image history"
+msgstr "ບໍ່ສາມາດໂຫຼດປະຫວັດຂອງອິເມຈ"
+
+#: src/ImageHistory.jsx:60 src/ContainerIntegration.jsx:135
+msgid "Loading details..."
+msgstr "ກຳລັງໂຫຼດລາຍລະອຽດ..."
+
+#: src/PodActions.jsx:48
+msgid "Force delete pod $0?"
+msgstr "ບັງຄັບລຶບພອດ $0 ບໍ່?"
+
+#: src/PodActions.jsx:49
+msgid "Delete pod $0?"
+msgstr "ລຶບພອດ $0 ບໍ່?"
+
+#: src/PodActions.jsx:53
+msgid "An error occurred"
+msgstr "ເກີດຂໍ້ຜິດພາດຂຶ້ນ"
+
+#: src/PodActions.jsx:55
+msgid "Empty pod $0 will be permanently removed."
+msgstr "ພອດ $0 ທີ່ວ່າງເປົ່າຈະຖືກລຶບອອກຢ່າງຖາວອນ."
+
+#: src/PodActions.jsx:59
+msgid "Deleting this pod will remove the following containers:"
+msgstr "ການລຶບພອດນີ້ຈະເຮັດໃຫ້ຄອນເທນເນີຕໍ່ໄປນີ້ຖືກລຶບອອກນຳ:"
+
+#: src/PodActions.jsx:85 src/PodActions.jsx:91
+msgid "Failed to start pod $0"
+msgstr "ບໍ່ສາມາດເລີ່ມພອດ $0"
+
+#: src/PodActions.jsx:100 src/PodActions.jsx:107
+msgid "Failed to stop pod $0"
+msgstr "ບໍ່ສາມາດຢຸດພອດ $0"
+
+#: src/PodActions.jsx:117 src/PodActions.jsx:124
+msgid "Failed to restart pod $0"
+msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນພອດ $0 ໃໝ່"
+
+#: src/PodActions.jsx:180
+msgid "Failed to resume pod $0"
+msgstr "ບໍ່ສາມາດໃຫ້ພອດ $0 ເຮັດວຽກຕໍ່"
+
+#: src/PodActions.jsx:195
+msgid "Failed to pause pod $0"
+msgstr "ບໍ່ສາມາດພັກພອດ $0 ຊົ່ວຄາວ"
 
 #: src/PodCreateModal.jsx:97
 msgid "Pod failed to be created"
 msgstr "ສ້າງພອດ (Pod) ບໍ່ສຳເລັດ"
 
-#: src/PodCreateModal.jsx:153 src/ImageRunModal.jsx:810
-#: src/PruneUnusedContainersModal.jsx:68
-msgid "Name"
-msgstr "ຊື່"
-
 #: src/PodCreateModal.jsx:156
 msgid "Pod name"
 msgstr "ຊື່ພອດ (Pod)"
-
-#: src/PodCreateModal.jsx:175 src/ImageRunModal.jsx:838
-#: src/ImageRunModal.jsx:873
-msgid "System"
-msgstr "ລະບົບ"
-
-#: src/PodCreateModal.jsx:175 src/ImageRunModal.jsx:873
-msgid "User:"
-msgstr "ຜູ້ໃຊ້:"
 
 #: src/PodCreateModal.jsx:183 src/ImageRunModal.jsx:1046
 msgid "No ports exposed"
@@ -477,31 +873,86 @@ msgstr "ໂວລຸມ (Volumes)"
 msgid "Add volume"
 msgstr "ເພີ່ມໂວລຸມ (Volume)"
 
-#: src/PodCreateModal.jsx:212 src/Containers.jsx:909
-msgid "Create pod"
-msgstr "ສ້າງພອດ (Pod)"
-
 #: src/PodCreateModal.jsx:220 src/ImageRunModal.jsx:1230
 msgid "Create"
 msgstr "ສ້າງ"
 
-#: src/ContainerLogs.jsx:46
-msgid "Loading logs..."
-msgstr "ກຳລັງໂຫຼດບັນທຶກລັອກ..."
+#: src/Notification.tsx:38 src/Images.jsx:62
+msgid "Error message"
+msgstr "ຂໍ້ຄວາມຜິດພາດ"
 
-#: src/ImageRunModal.jsx:62 src/ContainerHealthLogs.jsx:29
-msgid "No action"
-msgstr "ບໍ່ມີການດຳເນີນການ"
+#: src/ContainerRestoreModal.jsx:36
+msgid "Failed to restore container $0"
+msgstr "ບໍ່ສາມາດຄືນຄ່າຄອນເທນເນີ $0"
 
-#: src/ImageRunModal.jsx:64 src/ContainerHealthLogs.jsx:31
-#: src/Containers.jsx:194 src/Containers.jsx:205 src/PodActions.jsx:137
-msgid "Stop"
-msgstr "ຢຸດ"
+#: src/ContainerRestoreModal.jsx:49
+msgid "Restore container $0"
+msgstr "ຄືນຄ່າຄອນເທນເນີ $0"
 
-#: src/ImageRunModal.jsx:65 src/ContainerHealthLogs.jsx:32
-#: src/Containers.jsx:209 src/PodActions.jsx:145
-msgid "Force stop"
-msgstr "ບັງຄັບຢຸດ"
+#: src/ContainerRestoreModal.jsx:54
+msgid "Restore with established TCP connections"
+msgstr "ຄືນຄ່າພ້ອມກັບການເຊື່ອມຕໍ່ TCP ທີ່ສ້າງໄວ້ແລ້ວ"
+
+#: src/ContainerRestoreModal.jsx:57
+msgid "Ignore IP address if set statically"
+msgstr "ລະເວັ້ນທີ່ຢູ່ IP ຫາກມີການຕັ້ງຄ່າແບບຄົງທີ່ (Static)"
+
+#: src/ContainerRestoreModal.jsx:60
+msgid "Ignore MAC address if set statically"
+msgstr "ລະເວັ້ນທີ່ຢູ່ MAC ຫາກມີການຕັ້ງຄ່າແບບຄົງທີ່ (Static)"
+
+#: src/ContainerCommitModal.jsx:40
+msgid "Image name is required"
+msgstr "ຕ້ອງໃສ່ຊື່ອິເມຈ"
+
+#: src/ContainerCommitModal.jsx:49
+msgid "Image name is not unique"
+msgstr "ຊື່ອິເມຈຊ້ຳກັບທີ່ມີຢູ່ແລ້ວ"
+
+#: src/ContainerCommitModal.jsx:86
+msgid "Failed to commit container $0"
+msgstr "ບໍ່ສາມາດຄອມມິດຄອນເທນເນີ $0"
+
+#: src/ContainerCommitModal.jsx:95
+msgid "New image name"
+msgstr "ຊື່ອິເມຈໃໝ່"
+
+#: src/ContainerCommitModal.jsx:110
+msgid "Author"
+msgstr "ຜູ້ສ້າງ"
+
+#: src/ContainerCommitModal.jsx:112
+msgid "Example, Your Name <yourname@example.com>"
+msgstr "ຕົວຢ່າງ, ຊື່ຂອງທ່ານ <yourname@example.com>"
+
+#: src/ContainerCommitModal.jsx:123
+msgid "Options"
+msgstr "ຕົວເລືອກ"
+
+#: src/ContainerCommitModal.jsx:127
+msgid "Pause container when creating image"
+msgstr "ພັກຄອນເທນເນີຊົ່ວຄາວໃນຂະນະທີ່ກຳລັງສ້າງອິເມຈ"
+
+#: src/ContainerCommitModal.jsx:131
+msgid ""
+"Docker format is useful when sharing the image with Docker or Moby Engine"
+msgstr "ຮູບແບບ Docker ແມ່ນມີປະໂຫຍດເມື່ອແບ່ງປັນອິເມຈໃຫ້ກັບ Docker ຫຼື Moby Engine"
+
+#: src/ContainerCommitModal.jsx:132
+msgid "Use legacy Docker format"
+msgstr "ໃຊ້ຮູບແບບ Docker ແບບເກົ່າ"
+
+#: src/ContainerCommitModal.jsx:142
+msgid "Commit container"
+msgstr "ຄອມມິດຄອນເທນເນີ"
+
+#: src/ContainerCommitModal.jsx:143
+msgid "Create a new image based on the current state of the $0 container."
+msgstr "ສ້າງອິເມຈໃໝ່ໂດຍອີງຕາມສະຖານະປັດຈຸບັນຂອງຄອນເທນເນີ $0."
+
+#: src/ContainerCommitModal.jsx:161
+msgid "Force commit"
+msgstr "ບັງຄັບຄອມມິດ"
 
 #: src/ImageRunModal.jsx:252
 msgid "Container failed to be started"
@@ -551,10 +1002,6 @@ msgstr "ພາຍໃນເຄື່ອງ (Local)"
 msgid "Container name"
 msgstr "ຊື່ຄອນເທນເນີ"
 
-#: src/ImageRunModal.jsx:828 src/Images.jsx:161 src/Containers.jsx:528
-msgid "Details"
-msgstr "ລາຍລະອຽດ"
-
 #: src/ImageRunModal.jsx:833
 msgid "Owner help"
 msgstr "ຊ່ວຍເຫຼືອເລື່ອງເຈົ້າຂອງ"
@@ -575,10 +1022,6 @@ msgstr "ຮອງຮັບການເຮັດເຊັກພອຍ ແລະ �
 msgid "Ports under 1024 can be mapped"
 msgstr "ພອດທີ່ຕ່ຳກວ່າ 1024 ສາມາດຈັບຄູ່ໄດ້"
 
-#: src/ImageRunModal.jsx:855 src/app.jsx:690
-msgid "User"
-msgstr "ຜູ້ໃຊ້"
-
 #: src/ImageRunModal.jsx:858
 msgid "Ideal for development"
 msgstr "ເໝາະສຳລັບການພັດທະນາ"
@@ -586,10 +1029,6 @@ msgstr "ເໝາະສຳລັບການພັດທະນາ"
 #: src/ImageRunModal.jsx:861
 msgid "Restricted by user account permissions"
 msgstr "ຖືກຈຳກັດໂດຍສິດການໃຊ້ງານຂອງບັນຊີຜູ້ໃຊ້"
-
-#: src/ImageRunModal.jsx:881 src/Images.jsx:189 src/ContainerDetails.jsx:39
-msgid "Image"
-msgstr "ອິເມຈ (Image)"
 
 #: src/ImageRunModal.jsx:883
 msgid "Image selection help"
@@ -718,10 +1157,6 @@ msgstr "ຫຼຸດຈຳນວນຄັ້ງສູງສຸດໃນການ
 msgid "Increase maximum retries"
 msgstr "ເພີ່ມຈຳນວນຄັ້ງສູງສຸດໃນການລອງໃໝ່"
 
-#: src/ImageRunModal.jsx:1043 src/Containers.jsx:535
-msgid "Integration"
-msgstr "ການເຊື່ອມຕໍ່ລະບົບ (Integration)"
-
 #: src/ImageRunModal.jsx:1068
 msgid "No environment variables specified"
 msgstr "ບໍ່ໄດ້ກຳນົດຕົວປ່ຽນສະພາບແວດລ້ອມ"
@@ -738,14 +1173,6 @@ msgstr "ເພີ່ມຕົວປ່ຽນ"
 msgid ""
 "Paste one or more lines of key=value pairs into any field for bulk import"
 msgstr "ວາງຄູ່ key=value ຫຼາຍໆແຖວໃສ່ໃນຫ້ອງໃດກໍໄດ້ເພື່ອເພີ່ມຂໍ້ມູນພ້ອມກັນຫຼາຍລາຍການ"
-
-#: src/ImageRunModal.jsx:1084 src/Containers.jsx:572
-msgid "Health check"
-msgstr "ກວດສອບສຸຂະພາບລະບົບ"
-
-#: src/ImageRunModal.jsx:1092 src/ContainerHealthLogs.jsx:54
-msgid "Interval"
-msgstr "ໄລຍະຫ່າງ"
 
 #: src/ImageRunModal.jsx:1094
 msgid "Health check interval help"
@@ -768,10 +1195,6 @@ msgstr "ເພີ່ມໄລຍະຫ່າງ"
 msgid "seconds"
 msgstr "ວິນາທີ"
 
-#: src/ImageRunModal.jsx:1115 src/ContainerHealthLogs.jsx:66
-msgid "Timeout"
-msgstr "ໝົດກຳນົດເວລາ"
-
 #: src/ImageRunModal.jsx:1117
 msgid "Health check timeout help"
 msgstr "ຊ່ວຍເຫຼືອເລື່ອງເວລາໝົດກຳນົດການກວດສອບສຸຂະພາບ"
@@ -790,10 +1213,6 @@ msgstr "ຫຼຸດເວລາໝົດກຳນົດ (Timeout)"
 msgid "Increase timeout"
 msgstr "ເພີ່ມເວລາໝົດກຳນົດ"
 
-#: src/ImageRunModal.jsx:1138 src/ContainerHealthLogs.jsx:62
-msgid "Start period"
-msgstr "ໄລຍະເວລາເລີ່ມຕົ້ນ"
-
 #: src/ImageRunModal.jsx:1140
 msgid "Health check start period help"
 msgstr "ຊ່ວຍເຫຼືອເລື່ອງໄລຍະເວລາເລີ່ມຕົ້ນການກວດສອບສຸຂະພາບ"
@@ -809,10 +1228,6 @@ msgstr "ຫຼຸດໄລຍະເວລາເລີ່ມຕົ້ນ"
 #: src/ImageRunModal.jsx:1154
 msgid "Increase start period"
 msgstr "ເພີ່ມໄລຍະເວລາເລີ່ມຕົ້ນ"
-
-#: src/ImageRunModal.jsx:1161 src/ContainerHealthLogs.jsx:58
-msgid "Retries"
-msgstr "ການລອງໃໝ່"
 
 #: src/ImageRunModal.jsx:1163
 msgid "Health check retries help"
@@ -832,10 +1247,6 @@ msgstr "ຫຼຸດການລອງໃໝ່"
 msgid "Increase retries"
 msgstr "ເພີ່ມການລອງໃໝ່"
 
-#: src/ImageRunModal.jsx:1181 src/ContainerHealthLogs.jsx:70
-msgid "When unhealthy"
-msgstr "ເມື່ອບໍ່ສົມບູນ (Unhealthy)"
-
 #: src/ImageRunModal.jsx:1183
 msgid "Health failure check action help"
 msgstr "ຊ່ວຍເຫຼືອເລື່ອງການດຳເນີນການເມື່ອກວດສອບສຸຂະພາບລົ້ມເຫຼວ"
@@ -848,158 +1259,121 @@ msgstr "ການດຳເນີນການທີ່ຈະເຮັດເມື
 msgid "Create container in $0"
 msgstr "ສ້າງຄອນເທນເນີໃນ $0"
 
-#: src/ImageRunModal.jsx:1219 src/Images.jsx:439 src/Images.jsx:448
-#: src/Containers.jsx:917
-msgid "Create container"
-msgstr "ສ້າງຄອນເທນເນີ"
-
 #: src/ImageRunModal.jsx:1226
 msgid "Create and run"
 msgstr "ສ້າງ ແລະ ເລີ່ມເຮັດວຽກ"
 
-#: src/Volume.jsx:26
-msgid "Container path must not be empty"
-msgstr "ເສັ້ນທາງໃນຄອນເທນເນີຕ້ອງບໍ່ຫວ່າງເປົ່າ"
+#: src/ContainerIntegration.jsx:83
+msgid "Read-write access"
+msgstr "ສິດອ່ານ ແລະ ຂຽນ"
 
-#: src/Volume.jsx:39
-msgid "Host path"
-msgstr "ເສັ້ນທາງ (Path) ຂອງເຄື່ອງໂຮສ"
+#: src/ContainerIntegration.jsx:84
+msgid "Read-only access"
+msgstr "ສິດອ່ານຢ່າງດຽວ"
 
-#: src/Volume.jsx:53
-msgid "Container path"
-msgstr "ເສັ້ນທາງ (Path) ໃນຄອນເທນເນີ"
+#: src/ContainerIntegration.jsx:124
+msgid "Show less"
+msgstr "ສະແດງໜ້ອຍລົງ"
 
-#: src/Volume.jsx:67
-msgid "Mode"
-msgstr "ໂໝດ"
+#: src/ContainerIntegration.jsx:124 src/PruneUnusedImagesModal.jsx:55
+msgid "Show more"
+msgstr "ສະແດງເພີ່ມເຕີມ"
 
-#: src/Volume.jsx:69
-msgid "Writable"
-msgstr "ສາມາດຂຽນໄດ້"
+#: src/ImageUsedBy.jsx:17
+msgid "No containers are using this image"
+msgstr "ບໍ່ມີຄອນເທນເນີໃດກຳລັງໃຊ້ອິເມຈນີ້"
 
-#: src/Volume.jsx:74
-msgid "SELinux"
-msgstr "SELinux"
+#: src/ContainerLogs.jsx:46
+msgid "Loading logs..."
+msgstr "ກຳລັງໂຫຼດບັນທຶກລັອກ..."
 
-#: src/Volume.jsx:78
-msgid "No label"
-msgstr "ບໍ່ມີປ້າຍກຳກັບ (Label)"
+#: src/ImageDeleteModal.jsx:53
+msgid "Failed to force remove image $0"
+msgstr "ບໍ່ສາມາດບັງຄັບລຶບອິເມຈ $0"
 
-#: src/Volume.jsx:79
-msgid "Shared"
-msgstr "ໃຊ້ຮ່ວມກັນ"
+#: src/ImageDeleteModal.jsx:65
+msgid "intermediate image"
+msgstr "ອິເມຈລະຫວ່າງກາງ"
 
-#: src/Volume.jsx:80
-msgid "Private"
-msgstr "ສ່ວນຕົວ (Private)"
+#: src/ImageDeleteModal.jsx:79
+msgid "Failed to remove image $0"
+msgstr "ບໍ່ສາມາດລຶບອິເມຈ $0"
 
-#: src/PruneUnusedContainersModal.jsx:35 src/app.jsx:51 src/app.jsx:677
-#: src/Images.jsx:145 src/Containers.jsx:503
-msgid "system"
-msgstr "ລະບົບ"
+#: src/ImageDeleteModal.jsx:85
+msgid "intermediate"
+msgstr "ລະຫວ່າງກາງ"
 
-#: src/PruneUnusedContainersModal.jsx:35 src/Images.jsx:145
-#: src/Containers.jsx:503
-msgid "user:"
-msgstr "ຜູ້ໃຊ້:"
+#: src/ImageDeleteModal.jsx:98
+msgid "Delete $0 image?"
+msgstr "ລຶບອິເມຈ $0 ບໍ່?"
 
-#: src/PruneUnusedContainersModal.jsx:61
-msgid "Failed to prune unused containers"
-msgstr "ບໍ່ສາມາດລ້າງຄອນເທນເນີທີ່ບໍ່ໄດ້ໃຊ້"
+#: src/ImageDeleteModal.jsx:103
+msgid "Multiple tags exist for this image. Select the tagged images to delete."
+msgstr "ມີຫຼາຍແທັກ (Tag) ສຳລັບອິເມຈນີ້. ກະລຸນາເລືອກອິເມຈທີ່ມີແທັກທີ່ຕ້ອງການລຶບ."
 
-#: src/PruneUnusedContainersModal.jsx:94 src/Containers.jsx:330
-msgid "Prune unused containers"
-msgstr "ລ້າງຄອນເທນເນີທີ່ບໍ່ໄດ້ໃຊ້"
+#: src/ImageDeleteModal.jsx:124
+msgid "Delete image"
+msgstr "ລຶບອິເມຈ"
 
-#: src/PruneUnusedContainersModal.jsx:96
-msgid "Removes selected non-running containers"
-msgstr "ລຶບຄອນເທນເນີທີ່ເລືອກໄວ້ເຊິ່ງບໍ່ໄດ້ກຳລັງເຮັດວຽກຢູ່"
+#: src/ImageDeleteModal.jsx:124
+msgid "Delete tagged images"
+msgstr "ລຶບອິເມຈທີ່ມີແທັກ (Tag)"
 
-#: src/PruneUnusedContainersModal.jsx:106
-#: src/PruneUnusedContainersModal.jsx:110
-msgid "Pruning containers"
-msgstr "ກຳລັງລ້າງຄອນເທນເນີ"
+#: src/ContainerDeleteModal.jsx:26
+msgid "Failed to remove container $0"
+msgstr "ບໍ່ສາມາດລຶບຄອນເທນເນີ $0"
 
-#: src/ContainerHealthLogs.jsx:25
-msgid "$0 second"
-msgid_plural "$0 seconds"
-msgstr[0] "$0 ວິນາທີ"
+#: src/ContainerDeleteModal.jsx:40
+msgid "Deleting a container will erase all data in it."
+msgstr "ການລຶບຄອນເທນເນີຈະເຮັດໃຫ້ຂໍ້ມູນທັງໝົດໃນນັ້ນຖືກລຶບອອກ."
 
-#: src/ContainerHealthLogs.jsx:46
-msgid "Status"
-msgstr "ສະຖານະ"
+#: src/ContainerDetails.jsx:16
+msgid "Up since:"
+msgstr "ເປີດໃຊ້ງານຕັ້ງແຕ່:"
 
-#: src/ContainerHealthLogs.jsx:74
-msgid "Failing streak"
-msgstr "ການເຮັດວຽກລົ້ມເຫຼວຢ່າງຕໍ່ເນື່ອງ"
+#: src/ContainerDetails.jsx:35 src/Images.jsx:192
+msgid "ID"
+msgstr "ID"
 
-#: src/ContainerHealthLogs.jsx:84
-msgid "Failed to run health check on container $0"
-msgstr "ບໍ່ສາມາດກວດສອບສຸຂະພາບໃນຄອນເທນເນີ $0"
+#: src/ContainerDetails.jsx:50
+msgid "systemd service"
+msgstr "ບໍລິການ systemd"
 
-#: src/ContainerHealthLogs.jsx:88
-msgid "Run health check"
-msgstr "ສັ່ງກວດສອບສຸຂະພາບລະບົບ"
+#: src/ContainerDetails.jsx:54
+msgid "View $0"
+msgstr "ເບິ່ງ $0"
 
-#: src/ContainerHealthLogs.jsx:92 src/Containers.jsx:540
-msgid "Logs"
-msgstr "ບັນທຶກລັອກ"
+#: src/ContainerDetails.jsx:68
+msgid "Gateway"
+msgstr "ເກດເວ (Gateway)"
 
-#: src/ContainerHealthLogs.jsx:95
-msgid "Last 5 runs"
-msgstr "ການເຮັດວຽກ 5 ຄັ້ງຫຼ້າສຸດ"
+#: src/ContainerDetails.jsx:72
+msgid "MAC address"
+msgstr "ທີ່ຢູ່ MAC"
 
-#: src/ContainerHealthLogs.jsx:95
-msgid "Started at"
-msgstr "ເລີ່ມຕົ້ນເມື່ອ"
+#: src/ContainerDetails.jsx:90
+msgid "Latest checkpoint"
+msgstr "ເຊັກພອຍຫຼ້າສຸດ"
 
-#: src/ContainerHealthLogs.jsx:105
-msgid "Passed health run"
-msgstr "ຜ່ານການກວດສອບສຸຂະພາບລະບົບ"
+#: src/PruneUnusedImagesModal.jsx:38
+msgid "Delete unused system images:"
+msgstr "ລຶບອິເມຈຂອງລະບົບທີ່ບໍ່ໄດ້ໃຊ້:"
 
-#: src/ContainerHealthLogs.jsx:105
-msgid "Failed health run"
-msgstr "ການກວດສອບສຸຂະພາບລະບົບລົ້ມເຫຼວ"
+#: src/PruneUnusedImagesModal.jsx:39
+msgid "Delete unused images of user $0:"
+msgstr "ລຶບອິເມຈທີ່ບໍ່ໄດ້ໃຊ້ຂອງຜູ້ໃຊ້ $0:"
 
-#: src/ContainerRestoreModal.jsx:36
-msgid "Failed to restore container $0"
-msgstr "ບໍ່ສາມາດຄືນຄ່າຄອນເທນເນີ $0"
+#: src/PruneUnusedImagesModal.jsx:74
+msgid "Failed to prune unused images"
+msgstr "ບໍ່ສາມາດລ້າງອິເມຈທີ່ບໍ່ໄດ້ໃຊ້"
 
-#: src/ContainerRestoreModal.jsx:49
-msgid "Restore container $0"
-msgstr "ຄືນຄ່າຄອນເທນເນີ $0"
+#: src/PruneUnusedImagesModal.jsx:91 src/Images.jsx:385
+msgid "Prune unused images"
+msgstr "ລ້າງອິເມຈທີ່ບໍ່ໄດ້ໃຊ້"
 
-#: src/ContainerRestoreModal.jsx:52 src/ContainerCheckpointModal.jsx:49
-msgid "Keep all temporary checkpoint files"
-msgstr "ເກັບໄຟລ໌ເຊັກພອຍຊົ່ວຄາວທັງໝົດໄວ້"
-
-#: src/ContainerRestoreModal.jsx:54
-msgid "Restore with established TCP connections"
-msgstr "ຄືນຄ່າພ້ອມກັບການເຊື່ອມຕໍ່ TCP ທີ່ສ້າງໄວ້ແລ້ວ"
-
-#: src/ContainerRestoreModal.jsx:57
-msgid "Ignore IP address if set statically"
-msgstr "ລະເວັ້ນທີ່ຢູ່ IP ຫາກມີການຕັ້ງຄ່າແບບຄົງທີ່ (Static)"
-
-#: src/ContainerRestoreModal.jsx:60
-msgid "Ignore MAC address if set statically"
-msgstr "ລະເວັ້ນທີ່ຢູ່ MAC ຫາກມີການຕັ້ງຄ່າແບບຄົງທີ່ (Static)"
-
-#: src/ContainerRestoreModal.jsx:69 src/Containers.jsx:266
-msgid "Restore"
-msgstr "ຄືນຄ່າ"
-
-#: src/app.jsx:51
-msgid "user"
-msgstr "ຜູ້ໃຊ້"
-
-#: src/app.jsx:842
-msgid "Podman service failed"
-msgstr "ການບໍລິການ Podman ລົ້ມເຫຼວ"
-
-#: src/app.jsx:846
-msgid "Troubleshoot"
-msgstr "ແກ້ໄຂບັນຫາ"
+#: src/PruneUnusedImagesModal.jsx:107 src/PruneUnusedImagesModal.jsx:111
+msgid "Pruning images"
+msgstr "ກຳລັງລ້າງອິເມຈ"
 
 #: src/Images.jsx:60
 msgid "Failed to download image $0:$1"
@@ -1018,10 +1392,6 @@ msgstr[0] "$0 ຄອນເທນເນີ"
 msgid "History"
 msgstr "ປະຫວັດ"
 
-#: src/Images.jsx:192 src/ContainerDetails.jsx:35
-msgid "ID"
-msgstr "ID"
-
 #: src/Images.jsx:193
 msgid "Disk space"
 msgstr "ເນື້ອທີ່ດິສກ໌"
@@ -1029,10 +1399,6 @@ msgstr "ເນື້ອທີ່ດິສກ໌"
 #: src/Images.jsx:196
 msgid "No images"
 msgstr "ບໍ່ມີອິເມຈ"
-
-#: src/Images.jsx:198 src/Containers.jsx:771 src/ImageUsedBy.jsx:15
-msgid "Loading..."
-msgstr "ກຳລັງໂຫຼດ..."
 
 #: src/Images.jsx:200
 msgid "No images that match the current filter"
@@ -1083,315 +1449,6 @@ msgstr "ດຶງອິເມຈທັງໝົດ"
 #: src/Images.jsx:453
 msgid "Pull"
 msgstr "ດຶງ (Pull)"
-
-#: src/ContainerTerminal.jsx:250
-msgid "Container is not running"
-msgstr "ຄອນເທນເນີບໍ່ໄດ້ກຳລັງເຮັດວຽກ"
-
-#: src/ContainerTerminal.jsx:254
-msgid "Error occurred while connecting console"
-msgstr "ເກີດຂໍ້ຜິດພາດຂຶ້ນໃນຂະນະທີ່ເຊື່ອມຕໍ່ກັບຄອນໂຊລ"
-
-#: src/ContainerCheckpointModal.jsx:33
-msgid "Failed to checkpoint container $0"
-msgstr "ບໍ່ສາມາດສ້າງເຊັກພອຍໃຫ້ຄອນເທນເນີ $0"
-
-#: src/ContainerCheckpointModal.jsx:46
-msgid "Checkpoint container $0"
-msgstr "ສ້າງເຊັກພອຍໃຫ້ຄອນເທນເນີ $0"
-
-#: src/ContainerCheckpointModal.jsx:51
-msgid "Leave running after writing checkpoint to disk"
-msgstr "ໃຫ້ເຮັດວຽກຕໍ່ໄປຫຼັງຈາກບັນທຶກເຊັກພອຍລົງດິສກ໌ແລ້ວ"
-
-#: src/ContainerCheckpointModal.jsx:54
-msgid "Support preserving established TCP connections"
-msgstr "ຮອງຮັບການຮັກສາການເຊື່ອມຕໍ່ TCP ທີ່ສ້າງໄວ້ແລ້ວ"
-
-#: src/ContainerCheckpointModal.jsx:63 src/Containers.jsx:245
-msgid "Checkpoint"
-msgstr "ເຊັກພອຍ (Checkpoint)"
-
-#: src/ContainerHeader.tsx:46
-msgid "Type to filter…"
-msgstr "ພິມເພື່ອຕອງຂໍ້ມູນ…"
-
-#: src/ImageHistory.jsx:34
-msgid "Created by"
-msgstr "ສ້າງໂດຍ"
-
-#: src/ImageHistory.jsx:34
-msgid "Size"
-msgstr "ຂະໜາດ"
-
-#: src/ImageHistory.jsx:34
-msgid "Comments"
-msgstr "ຄຳຄິດເຫັນ"
-
-#: src/ImageHistory.jsx:60
-msgid "Unable to load image history"
-msgstr "ບໍ່ສາມາດໂຫຼດປະຫວັດຂອງອິເມຈ"
-
-#: src/ImageHistory.jsx:60 src/ContainerIntegration.jsx:135
-msgid "Loading details..."
-msgstr "ກຳລັງໂຫຼດລາຍລະອຽດ..."
-
-#: src/Containers.jsx:62
-msgid "Failed to force remove container $0"
-msgstr "ບໍ່ສາມາດບັງຄັບລຶບຄອນເທນເນີ $0"
-
-#: src/Containers.jsx:72
-msgid "Deleting a running container will erase all data in it."
-msgstr "ການລຶບຄອນເທນເນີທີ່ກຳລັງເຮັດວຽກຈະເຮັດໃຫ້ຂໍ້ມູນທັງໝົດໃນນັ້ນຖືກລຶບອອກ."
-
-#: src/Containers.jsx:87
-msgid "Failed to stop container $0"
-msgstr "ບໍ່ສາມາດຢຸດຄອນເທນເນີ $0"
-
-#: src/Containers.jsx:96
-msgid "Failed to stop quadlet $0"
-msgstr "ບໍ່ສາມາດຢຸດ quadlet $0"
-
-#: src/Containers.jsx:105
-msgid "Failed to start quadlet $0"
-msgstr "ບໍ່ສາມາດເລີ່ມ quadlet $0"
-
-#: src/Containers.jsx:111
-msgid "Failed to start container $0"
-msgstr "ບໍ່ສາມາດເລີ່ມຄອນເທນເນີ $0"
-
-#: src/Containers.jsx:120
-msgid "Failed to resume container $0"
-msgstr "ບໍ່ສາມາດໃຫ້ຄອນເທນເນີ $0 ເຮັດວຽກຕໍ່"
-
-#: src/Containers.jsx:128
-msgid "Failed to pause container $0"
-msgstr "ບໍ່ສາມາດພັກຄອນເທນເນີ $0 ຊົ່ວຄາວ"
-
-#: src/Containers.jsx:146
-msgid "Failed to restart container $0"
-msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນຄອນເທນເນີ $0 ໃໝ່"
-
-#: src/Containers.jsx:154
-msgid "Failed to restart quadlet $0"
-msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນ quadlet $0 ໃໝ່"
-
-#: src/Containers.jsx:217 src/PodActions.jsx:160
-msgid "Force restart"
-msgstr "ບັງຄັບເລີ່ມຕົ້ນໃໝ່"
-
-#: src/Containers.jsx:225 src/PodActions.jsx:199
-msgid "Pause"
-msgstr "ພັກຊົ່ວຄາວ"
-
-#: src/Containers.jsx:232 src/PodActions.jsx:184
-msgid "Resume"
-msgstr "ເຮັດວຽກຕໍ່"
-
-#: src/Containers.jsx:255 src/PodActions.jsx:169
-msgid "Start"
-msgstr "ເລີ່ມ"
-
-#: src/Containers.jsx:312
-msgid "Healthy"
-msgstr "ປົກກະຕິ (Healthy)"
-
-#: src/Containers.jsx:314
-msgid "Unhealthy"
-msgstr "ບໍ່ສົມບູນ (Unhealthy)"
-
-#: src/Containers.jsx:316
-msgid "Checking health"
-msgstr "ກຳລັງກວດສອບສຸຂະພາບລະບົບ"
-
-#: src/Containers.jsx:345
-msgid "Terminal not available"
-msgstr "ເທີມີນໍບໍ່ພ້ອມໃຊ້ງານ"
-
-#: src/Containers.jsx:345
-msgid "This browser does not support WebGL2."
-msgstr "ບຣາວເຊີນີ້ບໍ່ຮອງຮັບ WebGL2."
-
-#: src/Containers.jsx:350
-msgid "View $0 logs"
-msgstr "ເບິ່ງບັນທຶກລັອກ $0"
-
-#: src/Containers.jsx:440 src/Containers.jsx:441
-msgid "not available"
-msgstr "ບໍ່ພ້ອມໃຊ້ງານ"
-
-#: src/Containers.jsx:440 src/Containers.jsx:441
-msgid "n/a"
-msgstr "ບໍ່ມີຂໍ້ມູນ"
-
-#
-#: src/Containers.jsx:461
-msgid "$0% of $1 limit"
-msgstr "$0% ຈາກຂີດຈຳກັດ $1"
-
-#: src/Containers.jsx:477 src/Containers.jsx:1027
-msgid "service"
-msgstr "ບໍລິການ"
-
-#: src/Containers.jsx:554
-msgid "Console"
-msgstr "ຄອນໂຊລ"
-
-#: src/Containers.jsx:636 src/Containers.jsx:639 src/Containers.jsx:757
-msgid "CPU"
-msgstr "CPU"
-
-#: src/Containers.jsx:643 src/Containers.jsx:646 src/Containers.jsx:758
-msgid "Memory"
-msgstr "ໜ່ວຍຄວາມຈຳ"
-
-#: src/Containers.jsx:654
-msgid "Click to see published ports"
-msgstr "ຄລິກເພື່ອເບິ່ງພອດທີ່ເປີດໃຊ້"
-
-#: src/Containers.jsx:663
-msgid "ports"
-msgstr "ພອດ"
-
-#: src/Containers.jsx:669
-msgid "Click to see volumes"
-msgstr "ຄລິກເພື່ອເບິ່ງໂວລຸມ"
-
-#: src/Containers.jsx:678
-msgid "volumes"
-msgstr "ໂວລຸມ"
-
-#: src/Containers.jsx:755
-msgid "Container"
-msgstr "ຄອນເທນເນີ (Container)"
-
-#: src/Containers.jsx:759 src/ContainerDetails.jsx:86
-msgid "State"
-msgstr "ສະຖານະ"
-
-#: src/Containers.jsx:760
-msgid "Actions"
-msgstr "ການດຳເນີນການຕ່າງໆ"
-
-#: src/Containers.jsx:768
-msgid "No containers"
-msgstr "ບໍ່ມີຄອນເທນເນີ"
-
-#: src/Containers.jsx:769
-msgid "No containers in this pod"
-msgstr "ບໍ່ມີຄອນເທນເນີໃນພອດ (Pod) ນີ້"
-
-#: src/Containers.jsx:773
-msgid "No containers that match the current filter"
-msgstr "ບໍ່ມີຄອນເທນເນີທີ່ກົງກັບຕົວຕອງປັດຈຸບັນ"
-
-#: src/Containers.jsx:775
-msgid "No running containers"
-msgstr "ບໍ່ມີຄອນເທນເນີທີ່ກຳລັງເຮັດວຽກ"
-
-#: src/Containers.jsx:896
-msgid "Show"
-msgstr "ສະແດງ"
-
-#: src/Containers.jsx:901
-msgid "Only running"
-msgstr "ສະເພາະທີ່ກຳລັງເຮັດວຽກ"
-
-#: src/Containers.jsx:954 src/Containers.jsx:960 src/Containers.jsx:995
-msgid "Containers"
-msgstr "ຄອນເທນເນີທັງໝົດ"
-
-#: src/Containers.jsx:1006
-msgid "Create container in pod"
-msgstr "ສ້າງຄອນເທນເນີໃນພອດ (Pod)"
-
-#: src/Containers.jsx:1026
-msgid "pod"
-msgstr "ພອດ (pod)"
-
-#: src/ImageUsedBy.jsx:17
-msgid "No containers are using this image"
-msgstr "ບໍ່ມີຄອນເທນເນີໃດກຳລັງໃຊ້ອິເມຈນີ້"
-
-#: src/ContainerDetails.jsx:16
-msgid "Up since:"
-msgstr "ເປີດໃຊ້ງານຕັ້ງແຕ່:"
-
-#: src/ContainerDetails.jsx:50
-msgid "systemd service"
-msgstr "ບໍລິການ systemd"
-
-#: src/ContainerDetails.jsx:54
-msgid "View $0"
-msgstr "ເບິ່ງ $0"
-
-#: src/ContainerDetails.jsx:68
-msgid "Gateway"
-msgstr "ເກດເວ (Gateway)"
-
-#: src/ContainerDetails.jsx:72
-msgid "MAC address"
-msgstr "ທີ່ຢູ່ MAC"
-
-#: src/ContainerDetails.jsx:90
-msgid "Latest checkpoint"
-msgstr "ເຊັກພອຍຫຼ້າສຸດ"
-
-#: src/PodActions.jsx:48
-msgid "Force delete pod $0?"
-msgstr "ບັງຄັບລຶບພອດ $0 ບໍ່?"
-
-#: src/PodActions.jsx:49
-msgid "Delete pod $0?"
-msgstr "ລຶບພອດ $0 ບໍ່?"
-
-#: src/PodActions.jsx:53
-msgid "An error occurred"
-msgstr "ເກີດຂໍ້ຜິດພາດຂຶ້ນ"
-
-#: src/PodActions.jsx:55
-msgid "Empty pod $0 will be permanently removed."
-msgstr "ພອດ $0 ທີ່ວ່າງເປົ່າຈະຖືກລຶບອອກຢ່າງຖາວອນ."
-
-#: src/PodActions.jsx:59
-msgid "Deleting this pod will remove the following containers:"
-msgstr "ການລຶບພອດນີ້ຈະເຮັດໃຫ້ຄອນເທນເນີຕໍ່ໄປນີ້ຖືກລຶບອອກນຳ:"
-
-#: src/PodActions.jsx:68 src/ForceRemoveModal.jsx:32
-msgid "Force delete"
-msgstr "ບັງຄັບລຶບ"
-
-#: src/PodActions.jsx:85 src/PodActions.jsx:91
-msgid "Failed to start pod $0"
-msgstr "ບໍ່ສາມາດເລີ່ມພອດ $0"
-
-#: src/PodActions.jsx:100 src/PodActions.jsx:107
-msgid "Failed to stop pod $0"
-msgstr "ບໍ່ສາມາດຢຸດພອດ $0"
-
-#: src/PodActions.jsx:117 src/PodActions.jsx:124
-msgid "Failed to restart pod $0"
-msgstr "ບໍ່ສາມາດເລີ່ມຕົ້ນພອດ $0 ໃໝ່"
-
-#: src/PodActions.jsx:180
-msgid "Failed to resume pod $0"
-msgstr "ບໍ່ສາມາດໃຫ້ພອດ $0 ເຮັດວຽກຕໍ່"
-
-#: src/PodActions.jsx:195
-msgid "Failed to pause pod $0"
-msgstr "ບໍ່ສາມາດພັກພອດ $0 ຊົ່ວຄາວ"
-
-#: src/ContainerIntegration.jsx:83
-msgid "Read-write access"
-msgstr "ສິດອ່ານ ແລະ ຂຽນ"
-
-#: src/ContainerIntegration.jsx:84
-msgid "Read-only access"
-msgstr "ສິດອ່ານຢ່າງດຽວ"
-
-#: src/ContainerIntegration.jsx:124
-msgid "Show less"
-msgstr "ສະແດງໜ້ອຍລົງ"
 
 #: src/manifest.json:0
 msgid "Podman containers"
