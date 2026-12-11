@@ -22,6 +22,7 @@ import cockpit from 'cockpit';
 import { EmptyStatePanel } from "cockpit-components-empty-state.tsx";
 import { ListingPanel } from 'cockpit-components-listing-panel';
 import { ListingTable } from "cockpit-components-table";
+import { compare_versions } from 'cockpit-version';
 import * as machine_info from 'machine-info';
 
 import AutoUpdateModal from './AutoUpdateModal.jsx';
@@ -907,7 +908,7 @@ class Containers extends React.Component {
 
         // Podman auto update support through REST API was introduced in v6.2.0
         // Only offer connected owners which have auto update containers
-        const autoUpdateUsers = utils.compare_versions(this.props.version, '6.2.0') >= 0
+        const autoUpdateUsers = compare_versions(this.props.version, '6.2.0') >= 0
             ? this.props.users.filter(u => u.con &&
                 Object.values(this.props.containers ?? {}).some(container =>
                     container.uid === u.uid && container.Config?.Labels?.["io.containers.autoupdate"]))
