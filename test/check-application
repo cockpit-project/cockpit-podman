@@ -2077,6 +2077,10 @@ Yaml={name}.yaml
         b.click('.publish-port-form .btn-add')
         b.set_input_text('#run-image-dialog-publish-8-container-port', '4003')
         b.set_input_text('#run-image-dialog-publish-8-host-port', '4003')
+        b.click('.publish-port-form .btn-add')
+        b.set_input_text('#run-image-dialog-publish-9-host-port', '6053')
+        b.set_input_text('#run-image-dialog-publish-9-container-port', '5053')
+        b.set_val('#run-image-dialog-publish-9-protocol', "tcp,udp")
 
         # Configure more env
         b.click('.env-form .btn-add')
@@ -2190,6 +2194,8 @@ Yaml={name}.yaml
         b.wait_in_text(ports_sel, '127.0.0.2:')
         b.wait_in_text(ports_sel, ' \u2192 8001/tcp')
         b.wait_in_text(ports_sel, '0.0.0.0:4000-4003 \u2192 4000-4003/tcp')
+        b.wait_in_text(ports_sel, '0.0.0.0:6053 \u2192 5053/tcp')
+        b.wait_in_text(ports_sel, '0.0.0.0:6053 \u2192 5053/udp')
         b.wait_not_in_text(ports_sel, '7001/tcp')
 
         ports = self.execute("podman inspect --format '{{.NetworkSettings.Ports}}' busybox-with-tty", system=auth)
@@ -2198,6 +2204,8 @@ Yaml={name}.yaml
         self.assertIn('5001/udp:[{127.0.0.1 6001}]', ports)
         self.assertIn('8001/tcp:[{', ports)
         self.assertIn('9001/tcp:[{127.0.0.2 ', ports)
+        self.assertRegex(ports, r'5053/tcp:\[{(0.0.0.0)? 6053}\]')
+        self.assertRegex(ports, r'5053/udp:\[{(0.0.0.0)? 6053}\]')
         self.assertNotIn('7001/tcp', ports)
 
         env_select = f'{container_sel} + tr .container-integration-envs'

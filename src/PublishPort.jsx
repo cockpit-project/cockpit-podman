@@ -125,6 +125,7 @@ export const PublishPort = ({ id, item, onChange, idx, removeitem, _itemCount, v
                             onChange={(_event, value) => onChange(idx, 'protocol', value)}>
                     <FormSelectOption value='tcp' key='tcp' label={_("TCP")} />
                     <FormSelectOption value='udp' key='udp' label={_("UDP")} />
+                    <FormSelectOption value='tcp,udp' key='tcp,udp' label={_("port protocol", "Both")} />
                 </FormSelect>
             </FormGroup>
             <FormGroup className="pf-m-1-col-on-md remove-button-group">
