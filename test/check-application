@@ -1489,11 +1489,11 @@ Yaml={name}.yaml
         b.wait_in_text(".pf-m-expanded .xterm-accessibility-tree", "/ # ")
         b.focus(".pf-m-expanded .xterm-helper-textarea")
         b.key("Enter")
-        b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "/ # ")
+        b.wait_text(b.terminal_line_sel(".pf-m-expanded", 2), "/ # ")
         b.input_text("clear")
         b.key("Enter")
-        b.wait_not_in_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "/ #")
-        b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(1)", "/ # ")
+        b.wait_not_in_text(b.terminal_line_sel(".pf-m-expanded", 2), "/ #")
+        b.wait_text(b.terminal_line_sel(".pf-m-expanded", 1), "/ # ")
 
     def testLifecycleOperationsUser(self) -> None:
         self._testLifecycleOperations(auth=False)
@@ -1637,16 +1637,16 @@ Yaml={name}.yaml
             self.clearTerminal()
             b.input_text('echo hello')
             b.key("Enter")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "hello")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(3)", "/ # ")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 2), "hello")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 3), "/ # ")
             self.performContainerAction("swamped-crate", "Stop", system=auth)
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(3)", "/ #  disconnected ")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 3), "/ #  disconnected ")
             sha = self.execute("podman inspect --format '{{.Id}}' swamped-crate", system=auth).strip()
             self.waitContainer(sha, auth=auth, name='swamped-crate', image=IMG_BUSYBOX, state=NOT_RUNNING)
             self.performContainerAction("swamped-crate", "Start", system=auth)
             self.waitContainer(sha, auth=auth, state='Running')
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(1)", "/ # ")
-            b.wait_not_in_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "hello")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 1), "/ # ")
+            b.wait_not_in_text(b.terminal_line_sel(".pf-m-expanded", 2), "hello")
 
             # Check that logs reconnect when container starts
             b.click(".pf-m-expanded button:contains('Logs')")
@@ -2275,7 +2275,7 @@ Yaml={name}.yaml
 
         # WebGL2 is not supported in firefox headless mode
         if b.browser != "firefox":
-            b.wait_text(".pf-m-expanded .container-logs .xterm-accessibility-tree > div:nth-child(1)", "1")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded .container-logs", 1), "1")
             b.eval_js("""
                 document.querySelector('.pf-m-expanded .container-logs .xterm-accessibility-tree').scrollIntoView()
             """)
@@ -2284,7 +2284,7 @@ Yaml={name}.yaml
             b.click(".pf-m-expanded button:contains('Console')")
             b.wait(lambda:
                    get_int(
-                    b.text(".pf-m-expanded .container-terminal .xterm-accessibility-tree > div:nth-child(3)")) > 7)
+                    b.text(b.terminal_line_sel(".pf-m-expanded .container-terminal", 3))) > 7)
 
         # Create another instance without port publishing
         b.wait_visible(f'#containers-images td[data-label="Image"]:contains("{IMG_BUSYBOX}")')
@@ -2326,9 +2326,9 @@ Yaml={name}.yaml
             self.clearTerminal()
             b.input_text("echo hello")
             b.key("Enter")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(2)", "hello")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(3)", "/ # ")
-            b.wait_text(".pf-m-expanded .xterm-accessibility-tree > div:nth-child(1)", "/ # echo hello")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 2), "hello")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 3), "/ # ")
+            b.wait_text(b.terminal_line_sel(".pf-m-expanded", 1), "/ # echo hello")
 
         b.go("#/?name=tty")
         self.check_containers(["busybox-with-tty"], ["busybox-without-publish"])
