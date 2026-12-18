@@ -4,19 +4,6 @@
 set -eux
 cd "${0%/*}/../.."
 
-# HACK: ensure that critical components are up to date: https://github.com/psss/tmt/issues/682
-if [ ! -e /sysroot/ostree ]; then
-    dnf update -y podman crun conmon criu
-fi
-
-# if we run during cross-project testing against our main-builds COPR, then let that win
-# even if Fedora has a newer revision
-main_builds_repo="$(ls /etc/yum.repos.d/*cockpit*main-builds* 2>/dev/null || true)"
-if [ -n "$main_builds_repo" ]; then
-    echo 'priority=0' >> "$main_builds_repo"
-    dnf distro-sync -y --setopt=allow_vendor_change=1 --repo 'copr*' cockpit-podman
-fi
-
 # Show critical package versions
 rpm -q runc crun podman criu passt catatonit kernel-core selinux-policy cockpit-podman cockpit-bridge || true
 
