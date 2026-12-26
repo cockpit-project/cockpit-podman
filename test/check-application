@@ -2690,6 +2690,16 @@ Yaml={name}.yaml
 
         b.set_input_text("#run-image-dialog-name", container_name)
 
+        # Volume with a container path but no host path is rejected
+        b.click('.pf-v6-c-modal-box__footer #create-image-create-run-btn')
+        b.wait_in_text("#run-image-dialog-volume-0-host-path-group .pf-v6-c-helper-text__item-text",
+                       "Host path must not be empty")
+        b.wait_visible(".pf-v6-c-modal-box__footer #create-image-create-run-btn:disabled")
+        host_path = self.execute("mktemp", system=False).strip()
+        b.set_file_autocomplete_val("#run-image-dialog-volume-0", host_path)
+        b.wait_not_present("#run-image-dialog-volume-0-host-path-group .pf-v6-c-helper-text__item-text")
+        b.wait_visible(".pf-v6-c-modal-box__footer #create-image-create-run-btn:not(:disabled)")
+
         # Port address is already in use
         b.set_input_text('#run-image-dialog-publish-0-host-port', '5000')
         b.set_input_text('#run-image-dialog-publish-0-container-port', '5000')
