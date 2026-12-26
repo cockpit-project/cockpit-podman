@@ -20,6 +20,9 @@ const _ = cockpit.gettext;
 export function validateVolume(value, key) {
     switch (key) {
     case "hostPath":
+        if (!value)
+            return _("Host path must not be empty");
+
         break;
     case "containerPath":
         if (!value)
@@ -38,10 +41,14 @@ export const Volume = ({ id, item, onChange, idx, removeitem, _additem, options,
                 id={`${id}-host-path-group`}
                 label={_("Host path")}
                 fieldId={`${id}-host-path`}
+                isRequired
             >
                 <FileAutoComplete id={`${id}-host-path`}
                     value={item.hostPath || ''}
                     onChange={value => {
+                        // FileAutoComplete also calls onChange('') on its own (mount, directory listing)
+                        if (value === (item.hostPath || ''))
+                            return;
                         utils.validationClear(validationFailed, "hostPath", onValidationChange);
                         utils.validationDebounce(() => onValidationChange({ ...validationFailed, hostPath: validateVolume(value, "hostPath") }));
                         onChange(idx, 'hostPath', value);
