@@ -687,6 +687,9 @@ class Application extends React.Component {
 
     componentDidMount() {
         superuser.addEventListener("changed", () => this.init(0, _("system")));
+        // the "changed" event may have already fired before this component got mounted
+        if (superuser.allowed !== null)
+            this.init(0, _("system"));
 
         cockpit.user().then(user => {
             // there is no "user service" for root, ignore that
