@@ -1041,9 +1041,7 @@ class Containers extends React.Component {
                                             <Card key={`table-${section}`}
                                              id={`table-${section == "no-pod" ? section : pods[section].Name}`}
                                              isPlain={section == "no-pod"}
-                                             className="container-pod"
-                                             isClickable
-                                             isSelectable>
+                                             className="container-pod">
                                                 {caption && <CardHeader actions={{ actions, className: "panel-actions" }}>
                                                     <CardTitle>
                                                         <Flex justifyContent={{ default: 'justifyContentFlexStart' }}>
